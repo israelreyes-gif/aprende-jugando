@@ -1,6 +1,6 @@
 // GENERADO por tools/build-sw-manifest.mjs: no se edita a mano.
 // BUILD identifica esta versión de la app; FILES lleva la huella de cada archivo que se guarda en el móvil.
-const BUILD = '0465b2bcbac8';
+const BUILD = '5c92e21db683';
 const FILES = {
   './css/base.css': 'a3dfaa62447a',
   './css/components/avatar.css': '84367a2dc03f',
@@ -15,8 +15,8 @@ const FILES = {
   './css/components/exercise-fields.css': 'd6cd66d464fe',
   './css/components/exercise-figure.css': '0817577cc59b',
   './css/components/exercise-mini-board.css': 'cc7cc076c2e5',
-  './css/components/exercise-order.css': '210ce95d9dfe',
-  './css/components/exercise-tap.css': '837ee19ad1cb',
+  './css/components/exercise-order.css': '965660a739c2',
+  './css/components/exercise-tap.css': 'a35e30777309',
   './css/components/exercise-words.css': '18b0059c7a0c',
   './css/components/faceid.css': '7ac1a085233b',
   './css/components/fold.css': '8a2f593b5029',
