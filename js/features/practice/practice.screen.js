@@ -25,7 +25,7 @@ export async function practiceScreen({ pid, cid, sid, tid }) {
   const subject = getSubject(sid);
   if (!course || !subject) return notFoundView();
 
-  const [profile, loaded, released] = await Promise.all([getProfile(pid), loadTopic(cid, sid, tid), isTopicReleased(pid, sid, tid)]);
+  const [profile, loaded, released] = await Promise.all([getProfile(pid), loadTopic(cid, sid, tid), isTopicReleased(pid, cid, sid, tid)]);
   if (!profile || !loaded) return notFoundView();
 
   const t = texts(subject.lang);

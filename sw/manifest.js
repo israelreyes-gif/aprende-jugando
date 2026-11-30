@@ -1,6 +1,6 @@
 // GENERADO por tools/build-sw-manifest.mjs: no se edita a mano.
 // BUILD identifica esta versión de la app; FILES lleva la huella de cada archivo que se guarda en el móvil.
-const BUILD = '5c92e21db683';
+const BUILD = '8bfd865203e2';
 const FILES = {
   './css/base.css': 'a3dfaa62447a',
   './css/components/avatar.css': '84367a2dc03f',
@@ -576,7 +576,7 @@ const FILES = {
   './js/features/points/ui/report-points.js': '3cef3948e66e',
   './js/features/practice/feedback-box.js': '9d7ad2474dc9',
   './js/features/practice/leave-guard.js': 'e192db0f2934',
-  './js/features/practice/practice.screen.js': 'd167724ddb08',
+  './js/features/practice/practice.screen.js': '89bedc08f62b',
   './js/features/practice/progress-meter.js': '2419e36ffd63',
   './js/features/practice/question-types.js': 'e4eee328d54f',
   './js/features/practice/question-view.js': '714b11b41c11',
@@ -635,14 +635,14 @@ const FILES = {
   './js/features/study/fold-block.js': '701b9927edf9',
   './js/features/study/lesson-blocks.js': 'cdde97ad4eee',
   './js/features/study/studied-button.js': '9705c0f4f80c',
-  './js/features/study/study.screen.js': '48e5cf7d3e5f',
+  './js/features/study/study.screen.js': '48ffb62c9640',
   './js/features/subjects/course.screen.js': '25e5f1b37c5e',
   './js/features/subjects/group-topics.js': '4f3c9091293d',
   './js/features/subjects/progress-ring.js': '20ddc55078bd',
   './js/features/subjects/subject-card.js': 'bc1846d98922',
-  './js/features/subjects/subject-progress.js': '986fbd93b082',
-  './js/features/subjects/subject.screen.js': '9bf49c9c2fef',
-  './js/features/subjects/topic-access.js': '007d7f16624d',
+  './js/features/subjects/subject-progress.js': 'f10a1226aaa6',
+  './js/features/subjects/subject.screen.js': 'e0ed5d5d86ab',
+  './js/features/subjects/topic-access.js': 'b06dbca98849',
   './js/features/subjects/topic-action.js': '85940590b053',
   './js/features/subjects/topic-card.js': '2889b63c7f83',
   './js/features/subjects/topic-group.js': '50b6907f0c81',

@@ -23,7 +23,7 @@ export async function studyScreen({ pid, cid, sid, tid }) {
   const [profile, loaded, released, studiedRows] = await Promise.all([
     getProfile(pid),
     loadTopic(cid, sid, tid),
-    isTopicReleased(pid, sid, tid),
+    isTopicReleased(pid, cid, sid, tid),
     listStudied(pid, { subjectId: sid }).catch(() => []),
   ]);
   if (!profile || !loaded) return notFoundView();
@@ -45,7 +45,7 @@ export async function studyScreen({ pid, cid, sid, tid }) {
         { class: 'lesson__actions' },
         studiedButton({
           t,
-          studied: studiedRows.some((row) => row.topic_id === tid),
+          studied: studiedRows.some((row) => row.course_id === cid && row.topic_id === tid),
           onMark: async () => {
             const { queued } = await markStudied({ profileId: pid, courseId: cid, subjectId: sid, topicId: tid });
             if (!queued) notifyParents(studiedMessage({ name: profile.name, topicTitle: topic.title, subjectName: subject.name }));

@@ -34,7 +34,7 @@ export async function subjectScreen({ pid, cid, sid, tab }) {
   if (!profile) return notFoundView();
 
   const t = texts(subject.lang);
-  const progress = buildProgress(topics, studiedRows, sessions, releasedRows);
+  const progress = buildProgress(topics, studiedRows, sessions, releasedRows, cid);
 
   const tabLink = (id, label) =>
     h('a', { class: 'tabs__tab', href: paths.subject(pid, cid, sid, id), 'aria-current': activeTab === id ? 'page' : null }, label);
