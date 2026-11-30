@@ -1,6 +1,6 @@
 // GENERADO por tools/build-sw-manifest.mjs: no se edita a mano.
 // BUILD identifica esta versión de la app; FILES lleva la huella de cada archivo que se guarda en el móvil.
-const BUILD = 'd41558bf915b';
+const BUILD = '194e5ba34474';
 const FILES = {
   './css/base.css': 'a3dfaa62447a',
   './css/components/avatar.css': '84367a2dc03f',
@@ -462,11 +462,11 @@ const FILES = {
   './js/exercises/kinds/index.js': 'b8319c0af6dd',
   './js/exercises/kinds/multi.js': '0b23c336d33c',
   './js/exercises/kinds/number-label.js': '7952736b927e',
-  './js/exercises/kinds/number.js': '33996278c037',
+  './js/exercises/kinds/number.js': '7699222f5671',
   './js/exercises/kinds/order.js': '3fbec20ac247',
   './js/exercises/kinds/rule.js': '1a1d13d15444',
   './js/exercises/kinds/tap.js': 'f5188264ceef',
-  './js/exercises/kinds/text-input.js': '8918bc99ec28',
+  './js/exercises/kinds/text-input.js': 'd35555056c4f',
   './js/exercises/kinds/text.js': '15a8b9ecec48',
   './js/exercises/kinds/words.js': '56bee04a1151',
   './js/exercises/make/choice.js': 'b7a23d2dc11e',
@@ -659,7 +659,7 @@ const FILES = {
   './js/register-sw.js': '1647a5bd996f',
   './js/routes.js': '6850a79b645c',
   './js/shared/accent-warning.js': 'f76af6549fb4',
-  './js/shared/answer-parse.js': '8fe59325780b',
+  './js/shared/answer-parse.js': '637620939c05',
   './js/shared/app-header.js': '0404ed207673',
   './js/shared/avatar.js': '29df535e8624',
   './js/shared/day-text.js': '69ce950c4057',
