@@ -3,6 +3,7 @@ import { errorView } from '../shared/error-view.js';
 import { compile, findRoute } from './route-match.js';
 import { onDataEvent } from './api/data-events.js';
 import { keepOpenState } from './keep-open-state.js';
+import { reportClientError } from './error-report/send-report.js';
 
 const routes = [];
 let rootEl = null;
@@ -74,6 +75,7 @@ async function render() {
       return;
     }
     console.error(err);
+    reportClientError(err); // solo avisa de fallos inesperados (no de red, servidor ni sesión)
     rootEl.replaceChildren(errorView(err, reload));
   }
 }

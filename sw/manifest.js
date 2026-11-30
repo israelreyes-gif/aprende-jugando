@@ -1,6 +1,6 @@
 // GENERADO por tools/build-sw-manifest.mjs: no se edita a mano.
 // BUILD identifica esta versión de la app; FILES lleva la huella de cada archivo que se guarda en el móvil.
-const BUILD = '8bfd865203e2';
+const BUILD = 'd41558bf915b';
 const FILES = {
   './css/base.css': 'a3dfaa62447a',
   './css/components/avatar.css': '84367a2dc03f',
@@ -416,12 +416,16 @@ const FILES = {
   './js/core/api/session-token.js': '856e34c84ea4',
   './js/core/api/sync-log.js': 'a62fa20576b0',
   './js/core/dom.js': '5423d607b53c',
+  './js/core/error-report/install-error-handler.js': 'be41603ac8e3',
+  './js/core/error-report/screen-of.js': 'c75e85c97aae',
+  './js/core/error-report/send-report.js': 'e7bd2f2bb0ac',
+  './js/core/error-report/should-report.js': 'a41f8255e918',
   './js/core/ids.js': '08b3d3a5ad2f',
   './js/core/keep-open-state.js': '856b23e2d8bd',
   './js/core/paths.js': '904686c68779',
   './js/core/random.js': 'cc9a0192c12a',
   './js/core/route-match.js': '21607f30dbd3',
-  './js/core/router.js': '4daed1150f7d',
+  './js/core/router.js': '6af6f46c6b8b',
   './js/core/seeded.js': 'a02316d7d703',
   './js/core/webauthn/base64url.js': 'f09e45ccd7cd',
   './js/core/webauthn/support.js': '8f6fb081bef6',
@@ -650,7 +654,7 @@ const FILES = {
   './js/features/subjects/topic-state.js': '3f339a087327',
   './js/features/subjects/topic-tile.js': '9b8086717537',
   './js/features/subjects/topics-summary.js': '4561a8f68377',
-  './js/main.js': 'c366545e7020',
+  './js/main.js': '340de2ce1e1c',
   './js/no-zoom.js': '05f17cc44237',
   './js/register-sw.js': '1647a5bd996f',
   './js/routes.js': '6850a79b645c',

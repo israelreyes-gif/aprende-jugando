@@ -10,6 +10,7 @@
  *   GET /api  ·  GET /api/:tabla  ·  GET /api/:tabla/:id
  *   POST /api/:tabla  ·  PATCH /api/:tabla/:id  ·  DELETE /api/:tabla/:id
  *   GET /api/stats/points?profile_id=eq.<id>  (puntos de un perfil ya calculados; reglas en stats-*.js)
+ *   POST /client-error  (la app avisa de un fallo inesperado en el navegador; avisa a los padres, como mucho una vez cada 15 min)
  *   POST /push/send  (avisos push; necesita VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY y VAPID_SUBJECT)
  * Cron (wrangler.jsonc): recordatorios del reto a las 08:00 y a las 18:30, hora de Madrid, y el resumen semanal por Telegram el domingo a las 20:00.
  * Si el Worker falla por su lado (error 5xx) o un recordatorio no sale, avisa a los móviles de padres (error-alert.js).
@@ -24,6 +25,7 @@ import { handlePush } from './push-handle-push.js';
 import { runReminders } from './reminder-run.js';
 import { runWeeklyReport } from './report-run.js';
 import { alertParents } from './error-alert.js';
+import { handleClientError } from './client-error.js';
 import { alertSyncFailures } from './sync-alert.js';
 import { purgeWeekly } from './purge-sync.js';
 import { assertAllowed, visibleTables } from './permissions.js';
@@ -70,6 +72,7 @@ export default {
       if (parts[0] === 'auth') return await handleAuth(request, env, parts, cors);
       const session = await findSession(env.DB, request.headers.get('X-Session') || '');
       if (!session) throw new HttpError(401, 'Sesión no válida');
+      if (parts[0] === 'client-error') return await handleClientError(request, env, cors, ctx);
       if (parts[0] === 'push') return await handlePush(request, env, parts, cors, session);
       if (parts[0] === 'api' && parts[1] === 'stats' && parts[2] === 'points') return await handleStatsPoints(request, env, parts, cors, session);
       if (parts[0] !== 'api' || parts.length > 3) throw new HttpError(404, 'Ruta no encontrada');

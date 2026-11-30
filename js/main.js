@@ -6,11 +6,13 @@ import { paths } from './core/paths.js';
 import { registerRoutes } from './routes.js';
 import { registerServiceWorker } from './register-sw.js';
 import { disableZoomGestures } from './no-zoom.js';
+import { installErrorHandler } from './core/error-report/install-error-handler.js';
 import { watchUpdates } from './update/watch-updates.js';
 import { authGuard, authRedirect } from './features/auth/auth-guard.js';
 import { watchParentIdle } from './features/auth/parent-idle-watch.js';
 
 disableZoomGestures();
+installErrorHandler();
 migrateReadCache();
 registerRoutes();
 
