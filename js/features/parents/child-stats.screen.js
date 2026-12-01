@@ -37,7 +37,8 @@ async function renderChildStats({ pid }) {
   if (!profile) return notFoundView();
 
   const course = profileCourse(profile);
-  const stats = computeStats(sessions, subjectsOf(course).map((s) => s.id), streak, releasedRows);
+  const ofCourse = sessions.filter((s) => s.course_id === course.id); // las cifras son del curso elegido (los puntos y la racha, del perfil entero)
+  const stats = computeStats(ofCourse, subjectsOf(course).map((s) => s.id), streak, releasedRows);
   const topicTitles = await loadTopicTitles(stats.reinforce);
 
   const [events, studied, freeDays, shieldInfo] = await Promise.all([listSyncEvents(pid).catch(() => []), listStudied(pid).catch(() => []), listFreeDays(pid).catch(() => []), loadShieldInfo(pid).catch(() => null)]);

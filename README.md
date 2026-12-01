@@ -17,6 +17,7 @@ Esta app es **solo para la familia de Alex** (sus perfiles, sus padres y los fam
 - **Reto diario**: hasta 10 preguntas al día por perfil, de temas liberados y estudiados, con racha.
 - **Puntos y niveles**: +1 por acierto, −1 por fallo, +10 por tema estudiado y ±5 de bonus por sesión; 20 niveles, en masculino o femenino según el perfil (ver más abajo).
 - **Zona de padres**: estadísticas, refuerzo (regla del 75 %), puntos y temas liberados por perfil.
+- **Estadísticas por curso**: «Preguntas hechas», «Acierto medio», «Por asignatura» y «Necesitan refuerzo» cuentan solo las sesiones del curso elegido para el perfil; los puntos y la racha son del perfil entero. Los títulos de refuerzo se buscan por curso, asignatura y tema.
 - **Avisos push**: recordatorios del reto a cada perfil (08:00 y 18:30) y avisos a los padres cuando un perfil termina un reto, un estudio o ejercicios (ver más abajo).
 
 ## Aclaraciones y decisiones tomadas (para quien revise el proyecto)

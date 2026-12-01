@@ -1,6 +1,6 @@
 // GENERADO por tools/build-sw-manifest.mjs: no se edita a mano.
 // BUILD identifica esta versión de la app; FILES lleva la huella de cada archivo que se guarda en el móvil.
-const BUILD = '194e5ba34474';
+const BUILD = 'efd2b979293a';
 const FILES = {
   './css/base.css': 'a3dfaa62447a',
   './css/components/avatar.css': '84367a2dc03f',
@@ -523,7 +523,7 @@ const FILES = {
   './js/features/mix/mix-card.js': '742caab1007e',
   './js/features/mix/mix-pool.js': '082193669d17',
   './js/features/mix/mix.screen.js': '8b809c0cfa31',
-  './js/features/parents/child-stats.screen.js': 'b9915f686ec3',
+  './js/features/parents/child-stats.screen.js': '23c32bfdba68',
   './js/features/parents/child-stats/course-picker.js': 'c5b59406605a',
   './js/features/parents/child-stats/delete-profile-button.js': 'a5b59627546a',
   './js/features/parents/child-stats/diamonds-section.js': 'd7ed778ad74e',
@@ -533,13 +533,13 @@ const FILES = {
   './js/features/parents/child-stats/points-days.js': '863833bc4926',
   './js/features/parents/child-stats/points-section.js': 'b9d409bfe776',
   './js/features/parents/child-stats/progress-rows.js': 'f81830065191',
-  './js/features/parents/child-stats/reinforce-cards.js': '06d64ca8270c',
+  './js/features/parents/child-stats/reinforce-cards.js': '9e740a336bf6',
   './js/features/parents/child-stats/subject-rows.js': 'bac7438b2f88',
-  './js/features/parents/child-stats/summary-chips.js': 'a501d30e15e7',
+  './js/features/parents/child-stats/summary-chips.js': '6615a330c12c',
   './js/features/parents/child-stats/sync-section.js': '5b6c0961b75f',
   './js/features/parents/child-stats/sync-summary.js': 'b578c6d26c55',
   './js/features/parents/child-stats/tone.js': 'a5908014ee56',
-  './js/features/parents/child-stats/topic-titles.js': 'ac33a5f78775',
+  './js/features/parents/child-stats/topic-titles.js': '4c804caa589c',
   './js/features/parents/parents-bell.js': 'ba3c89afd69f',
   './js/features/parents/parents.screen.js': '981bff8b519b',
   './js/features/parents/profile-row.js': '8ca740ac5563',

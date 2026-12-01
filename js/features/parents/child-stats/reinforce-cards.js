@@ -12,7 +12,7 @@ export function reinforceCards(entries, topicTitles) {
     { class: 'stack' },
     entries.map((entry) => {
       const subject = getSubject(entry.subjectId); // puede ser undefined si la asignatura ya no existe
-      const title = topicTitles.get(`${entry.subjectId}|${entry.topicId}`) || entry.topicId;
+      const title = topicTitles.get(`${entry.courseId}|${entry.subjectId}|${entry.topicId}`) || entry.topicId;
       return h(
         'div',
         { class: 'reinforce-card' },

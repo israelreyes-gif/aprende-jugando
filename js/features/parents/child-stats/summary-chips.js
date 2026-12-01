@@ -1,9 +1,9 @@
 import { h } from '../../../core/dom.js';
 
-/** Tres cifras de resumen: ejercicios, acierto medio y días de racha del reto diario. */
+/** Tres cifras de resumen: preguntas, acierto medio y días de racha del reto diario. */
 export function summaryChips(summary) {
   const items = [
-    { value: String(summary.questions), label: 'Ejercicios hechos' },
+    { value: String(summary.questions), label: 'Preguntas hechas' },
     { value: summary.pct == null ? '–' : `${summary.pct}%`, label: 'Acierto medio' },
     { value: String(summary.streak), label: 'Días de racha' },
   ];
