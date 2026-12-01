@@ -3,6 +3,7 @@ import { sendToDevices } from './push-send-to.js';
 import { telegramConfigured } from './telegram-send.js';
 import { assertPushTarget } from './auth-scope.js';
 import { cleanPushUrl } from './push-url.js';
+import { assertPushRate } from './push-rate-limit.js';
 
 const MAX_TITLE = 100;
 const MAX_BODY = 300;
@@ -30,6 +31,7 @@ export async function handlePush(request, env, parts, cors, session) {
 
   const input = await readJson(request);
   assertPushTarget(session, input.target);
+  await assertPushRate(env.DB, session, input.target); // un perfil no puede llenar de avisos el móvil de los padres
   const message = { title: text(input.title, MAX_TITLE, 'title'), body: text(input.body, MAX_BODY, 'body') };
   if (typeof input.tag === 'string') message.tag = input.tag.slice(0, 60);
   const url = cleanPushUrl(input.url);
