@@ -151,8 +151,8 @@ await check('lotes: más de 50 filas, lotes mezclados con una fila mala y límit
   denied(await call('POST', '/api/practice_sessions', { body: [session('mezcla-1'), session('mezcla-2', { correct: 99 })] }), 'lote con una fila mala');
   assert.equal(sql("SELECT COUNT(*) c FROM practice_sessions WHERE id LIKE 'mezcla-%' OR id LIKE 'lote-%'")[0].c, 0, 'no debe guardar ni las buenas');
   let ok = 0, lastStatus = 0;
-  for (let i = 0; i < 7; i++) { const r = await call('POST', '/api/practice_sessions', { body: Array.from({ length: 50 }, (_, j) => session(`d-${i}-${j}`)) }); lastStatus = r.status; if (r.status === 201) ok++; }
-  assert.equal(ok, 6, `con 300 al día debían entrar 6 lotes y entraron ${ok}`); assert.equal(lastStatus, 400);
+  for (let i = 0; i < 3; i++) { const r = await call('POST', '/api/practice_sessions', { body: Array.from({ length: 50 }, (_, j) => session(`d-${i}-${j}`)) }); lastStatus = r.status; if (r.status === 201) ok++; }
+  assert.equal(ok, 2, `con 100 al día debían entrar 2 lotes y entraron ${ok}`); assert.equal(lastStatus, 400);
 });
 await check('respuestas: sesión ajena, demasiadas, textos enormes (escribe)', async () => {
   const ans = (id, sid, over = {}) => ({ id, session_id: sid, question_id: 'q1', is_correct: 1, given: 'x', ...over });

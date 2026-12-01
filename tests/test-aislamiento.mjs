@@ -79,8 +79,8 @@ for (let i = 0; i < 10 - have; i += 1) run("INSERT INTO push_devices (id,kind,pr
 assert.equal(await call('POST', '/api/push_devices?conflict=replace', alex, dev('child-alex-once')), 400); ok('no más de 10 móviles con avisos por perfil');
 assert.equal(await call('POST', '/api/push_devices?conflict=replace', alex, dev('cap0')), 201); ok('volver a registrar un móvil que ya estaba sigue valiendo');
 const before = get("SELECT COUNT(*) c FROM practice_sessions WHERE profile_id='alex'").c;
-for (let i = before; i < 300; i += 1) run("INSERT INTO practice_sessions (id,profile_id,course_id,subject_id,topic_id,total,correct,finished_at) VALUES (?, 'alex','c','mates','t',8,8,?)", `bulk${i}`, fresh());
-assert.equal(await post('practice_sessions', sess({})), 400); ok('más de 300 sesiones en un día se rechazan');
+for (let i = before; i < 100; i += 1) run("INSERT INTO practice_sessions (id,profile_id,course_id,subject_id,topic_id,total,correct,finished_at) VALUES (?, 'alex','c','mates','t',8,8,?)", `bulk${i}`, fresh());
+assert.equal(await post('practice_sessions', sess({})), 400); ok('más de 100 sesiones en un día se rechazan');
 assert.equal(await call('PATCH', '/api/reto_diario/ar', alex, { answers: 'x'.repeat(70000) }), 400); ok('respuestas de reto gigantes se rechazan');
 
 // Los padres siguen pudiendo todo

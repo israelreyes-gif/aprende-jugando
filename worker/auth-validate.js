@@ -11,7 +11,7 @@ const MAX_ID = 120;
 
 // Topes para que una sesión de perfil no sature la base de datos (muy por encima del uso real).
 export const MAX_ROWS_PER_REQUEST = 50;
-export const MAX_SESSIONS_PER_DAY = 300;
+export const MAX_SESSIONS_PER_DAY = 100;
 export const MAX_ANSWERS_PER_SESSION = 60;
 export const MAX_SYNC_EVENTS_PER_DAY = 500;
 export const MAX_DEVICES = 10;
