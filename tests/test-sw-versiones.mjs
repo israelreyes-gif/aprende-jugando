@@ -107,6 +107,14 @@ await until(async () => (await swState()).waiting, 'versión 4 en espera tras re
 assert.deepEqual(await seen(), ['a-v2', 'b-v2', 'c-v1']);
 ok('al reintentar con el servidor al día, la versión 4 se descarga y espera');
 
+// 7b ──────── una copia "señuelo" creada la última (y sin nada reutilizable) no engaña: se elige por las huellas, no por el orden
+await page.evaluate(async () => { const c = await caches.open('aprende-jugando-zz-senuelo'); await c.put('./__huellas.json', new Response('{}')); });
+deploy('v4', { a: 'v6', b: 'v4', c: 'v1' }); for (const k of Object.keys(hits)) delete hits[k];
+await askUpdate(); await sleep(1500); await until(async () => (await swState()).waiting, 'versión nueva en espera');
+assert.ok((hits['/js/a.js'] || 0) >= 1); assert.equal(hits['/js/b.js'], undefined); assert.equal(hits['/js/c.js'], undefined);
+await page.evaluate(async () => { await caches.delete('aprende-jugando-zz-senuelo'); });
+ok('con una copia señuelo creada la última, reutiliza la que más archivos aporta (b y c no se vuelven a bajar)');
+
 // 8 ───────── primera versión del sistema nuevo tras uno antiguo (copia sin huellas): se activa sola
 await page.evaluate(async () => { const names = await caches.keys(); const c = await caches.open(names[names.length - 1]); await c.delete('./__huellas.json'); });
 deploy('v5');
