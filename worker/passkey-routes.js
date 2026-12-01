@@ -2,6 +2,7 @@ import { HttpError, json } from './http.js';
 import { PARENT } from './auth-rules.js';
 import { createSession, findSession } from './auth-sessions.js';
 import { passkeyRpId } from './passkey-config.js';
+import { assertChallengeRate } from './challenge-rate-limit.js';
 import { deletePasskey, getPasskey, listPasskeys, saveChallenge, savePasskey, touchPasskey, useChallenge } from './passkey-store.js';
 import { assertUsableKey, newChallenge, verifyClient, verifySignature } from './passkey-verify.js';
 
@@ -28,6 +29,7 @@ export async function handlePasskey(request, env, action, body, cors) {
   if (action === 'passkey-challenge') {
     const kind = body.kind === 'register' ? 'register' : 'login';
     if (kind === 'register') await parentSession(db, request);
+    else await assertChallengeRate(db, request); // el de entrar es público: un abuso no debe expulsar los desafíos de otros
     const challenge = newChallenge();
     await saveChallenge(db, challenge, kind);
     const known = kind === 'login' ? (await listPasskeys(db)).map((p) => p.id) : [];
