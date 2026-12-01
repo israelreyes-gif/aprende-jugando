@@ -26,6 +26,7 @@ import { runReminders } from './reminder-run.js';
 import { runWeeklyReport } from './report-run.js';
 import { alertParents } from './error-alert.js';
 import { handleClientError } from './client-error.js';
+import { invalidateProfilesCache } from './profiles-cache.js';
 import { alertSyncFailures } from './sync-alert.js';
 import { purgeWeekly } from './purge-sync.js';
 import { assertAllowed, visibleTables } from './permissions.js';
@@ -59,6 +60,7 @@ export default {
     const cors = corsHeaders(request, env);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
 
+    if (request.method !== 'GET') invalidateProfilesCache(); // lo que se escriba cambia la lista de perfiles y sus puntos
     try {
       if (!env.API_KEY) throw new HttpError(500, 'Falta la variable API_KEY en el Worker');
       if (!env.DB) throw new HttpError(500, 'Falta el binding DB (D1) en el Worker');
@@ -128,6 +130,8 @@ export default {
         ctx?.waitUntil(alertParents(env, { where, detail: `Error ${response.status}` }));
       }
       return response;
+    } finally {
+      if (request.method !== 'GET') invalidateProfilesCache(); // también al terminar: una lectura a mitad de la escritura no deja datos viejos
     }
   },
 };

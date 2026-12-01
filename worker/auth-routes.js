@@ -5,6 +5,7 @@ import { deleteCredential, getCredential, saveCredential } from './auth-credenti
 import { PARENT, assertValidCode } from './auth-rules.js';
 import { summarizePointsJson } from './stats-summarize.js';
 import { handlePasskey } from './passkey-routes.js';
+import { readProfilesCache, storeProfilesCache } from './profiles-cache.js';
 import { createSession, deleteOwnerSessions, deleteSession, findSession } from './auth-sessions.js';
 
 const fail = (result, cors) => json({ error: result.error, ...(result.retry_in ? { retry_in: result.retry_in } : {}), ...(result.left !== undefined ? { left: result.left } : {}) }, result.status, cors);
@@ -30,6 +31,8 @@ export async function handleAuth(request, env, parts, cors) {
   if (parts.length !== 2) throw new HttpError(404, 'Ruta no encontrada');
 
   if (request.method === 'GET' && action === 'profiles') {
+    const cached = readProfilesCache(db);
+    if (cached) return json(cached, 200, cors);
     const { results } = await db.prepare(
       `SELECT p.id, p.name, p.avatar_color, p.gender, p.course_id, p.ask_always, p.created_at,
               EXISTS (SELECT 1 FROM credentials c WHERE c.owner = p.id) AS has_code
@@ -48,11 +51,13 @@ export async function handleAuth(request, env, parts, cors) {
     const retosOf = by(retos.results);
     const freeOf = by([...free.results, ...shields.results]); // libres y protegidos: ninguno rompe la racha
     // points_total: solo el total (para el nivel de la tarjeta del inicio, sin necesitar sesión en este dispositivo)
-    return json(results.map((r) => ({
+    const payload = results.map((r) => ({
       ...r,
       has_code: Boolean(r.has_code),
       points_total: summarizePointsJson({ sessions: sessionsOf.get(r.id) || [], studied: studiedOf.get(r.id) || [], retos: retosOf.get(r.id) || [], freeDays: (freeOf.get(r.id) || []).map((f) => f.day) }).total,
-    })), 200, cors);
+    }));
+    storeProfilesCache(db, payload);
+    return json(payload, 200, cors);
   }
   if (request.method === 'GET' && action === 'parent') {
     const credential = await getCredential(db, PARENT);
