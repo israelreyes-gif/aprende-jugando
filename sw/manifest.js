@@ -1,6 +1,6 @@
 // GENERADO por tools/build-sw-manifest.mjs: no se edita a mano.
 // BUILD identifica esta versión de la app; FILES lleva la huella de cada archivo que se guarda en el móvil.
-const BUILD = 'efd2b979293a';
+const BUILD = '76dbc9264221';
 const FILES = {
   './css/base.css': 'a3dfaa62447a',
   './css/components/avatar.css': '84367a2dc03f',
@@ -677,7 +677,7 @@ const FILES = {
   './js/shared/modal/modal-kinds.js': 'de726d268c5f',
   './js/shared/not-found-view.js': '0c3ab565e169',
   './js/shared/number-format.js': '8d73f2c9fd3e',
-  './js/shared/seasons.js': '00af6b450259',
+  './js/shared/seasons.js': 'a684ebff35ea',
   './js/shared/speech/can-speak.js': '23681d38b420',
   './js/shared/speech/pick-voice.js': '7f2aad761ee8',
   './js/shared/speech/speak-button.js': '15521c43df22',

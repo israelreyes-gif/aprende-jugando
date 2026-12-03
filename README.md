@@ -45,7 +45,7 @@ sw/             piezas del service worker: instalación de cada versión entera,
 css/            tokens.css (paleta) · base.css · components/ · screens/
   components/     un archivo por componente
   screens/        un archivo por pantalla
-icons/          iconos de la PWA (icon.svg, apple-touch-icon.png, mochila.svg; tools/make-icons.py los regenera) y mochila-halloween.svg (15 oct – 2 nov) y mochila-navidad.svg (15 dic – 6 ene), ver js/shared/seasons.js
+icons/          iconos de la PWA (icon.svg, apple-touch-icon.png, mochila.svg; tools/make-icons.py los regenera) y mochila-halloween.svg (15 oct – 2 nov) y mochila-navidad.svg (1 dic – 6 ene), ver js/shared/seasons.js
 js/
   main.js       mapa de pantallas (rutas) y arranque
   config.js     URL del Worker y ajustes fijos

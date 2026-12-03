@@ -13,7 +13,7 @@ const server = http.createServer(async (req, res) => { const chunks = []; for aw
 const browser = await chromium.launch(); const B = 'http://localhost:8761/';
 let ok = 0, bad = 0; const check = (name, cond) => { if (cond) ok++; else { bad++; console.log('✗', name); } };
 const errs = [];
-const dates = [['2026-10-14', false], ['2026-10-15', true], ['2026-10-31', true], ['2026-11-02', true], ['2026-11-03', false], ['2026-07-01', false], ['2026-12-14', false], ['2026-12-15', 'x'], ['2027-01-06', 'x'], ['2027-01-07', false]];
+const dates = [['2026-10-14', false], ['2026-10-15', true], ['2026-10-31', true], ['2026-11-02', true], ['2026-11-03', false], ['2026-07-01', false], ['2026-11-30', false], ['2026-12-01', 'x'], ['2026-12-15', 'x'], ['2027-01-06', 'x'], ['2027-01-07', false]];
 for (const [iso, hall] of dates) {
   const [y, m, d] = iso.split('-').map(Number);
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
