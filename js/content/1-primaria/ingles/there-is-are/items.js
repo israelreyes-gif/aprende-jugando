@@ -1,0 +1,21 @@
+// Qué hay y dónde: singular contable (a / an), incontable (some / any) y plural. Todo sale de su cuaderno.
+export const ITEMS = [
+  { kind: 's', det: 'a', noun: 'menu', es: 'un menú', place: 'on the table' },
+  { kind: 's', det: 'a', noun: 'park', es: 'un parque', place: 'near here' },
+  { kind: 's', det: 'a', noun: 'tomato', es: 'un tomate', place: 'on the table' },
+  { kind: 's', det: 'an', noun: 'egg', es: 'un huevo', place: 'in the kitchen' },
+  { kind: 's', det: 'an', noun: 'onion', es: 'una cebolla', place: 'in the kitchen' },
+  { kind: 's', det: 'a', noun: 'chair', es: 'una silla', place: 'in the kitchen' },
+  { kind: 'u', noun: 'water', es: 'agua', place: 'in the bottle' },
+  { kind: 'u', noun: 'orange juice', es: 'zumo de naranja', place: 'on the table' },
+  { kind: 'u', noun: 'bread', es: 'pan', place: 'on the table' },
+  { kind: 'u', noun: 'soup', es: 'sopa', place: 'on the table' },
+  { kind: 'u', noun: 'wine', es: 'vino', place: 'on the table' },
+  { kind: 'u', noun: 'pepper', es: 'pimienta', place: 'on the table' },
+  { kind: 'p', noun: 'eggs', es: 'huevos', place: 'in the kitchen' },
+  { kind: 'p', noun: 'tomatoes', es: 'tomates', place: 'on the table' },
+  { kind: 'p', noun: 'chairs', es: 'sillas', place: 'in the cinema' },
+  { kind: 'p', noun: 'soft drinks', es: 'refrescos', place: 'on the table' },
+  { kind: 'p', noun: 'desserts', es: 'postres', place: 'on the table' },
+  { kind: 'p', noun: 'sandwiches', es: 'sándwiches', place: 'on the table' },
+];

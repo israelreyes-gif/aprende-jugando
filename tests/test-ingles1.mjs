@@ -11,8 +11,8 @@ const { texts } = await import(`${R}/shared/i18n.js`);
 const { renderBlocks } = await import(`${R}/features/study/lesson-blocks.js`);
 
 const topics = await loadTopics('1-primaria', 'ingles');
-assert.equal(topics.length, 16); assert.ok(topics.every((t) => t.available)); console.log('✓ 1.º de Inglés tiene 16 temas con contenido');
-assert.equal(new Set(topics.map((t) => t.id)).size, 16);
+assert.equal(topics.length, 20); assert.ok(topics.every((t) => t.available)); console.log('✓ 1.º de Inglés tiene 20 temas con contenido');
+assert.equal(new Set(topics.map((t) => t.id)).size, 20);
 
 const right = { choice: () => 0, order: (q) => q.answer, text: (q) => q.answers[0], words: (q) => q.answer };
 const t = texts('en');

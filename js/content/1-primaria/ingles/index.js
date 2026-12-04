@@ -17,6 +17,10 @@ export const topics = [
   { id: 'have-got-questions', emoji: '🙋', minutes: 5, load: () => import('./have-got-questions/index.js') },
   { id: 'genitive', emoji: '🏷️', minutes: 5, load: () => import('./genitive/index.js') },
   { id: 'question-words', emoji: '❓', minutes: 5, load: () => import('./question-words/index.js') },
+  { id: 'food', emoji: '🍎', minutes: 5, load: () => import('./food/index.js') },
+  { id: 'some-any', emoji: '🥪', minutes: 5, load: () => import('./some-any/index.js') },
+  { id: 'there-is-are', emoji: '👀', minutes: 5, load: () => import('./there-is-are/index.js') },
+  { id: 'time', emoji: '⏰', minutes: 5, load: () => import('./time/index.js') },
 ];
 
 /** Mix de preguntas de toda la asignatura (1.º no tiene unidades): `size` preguntas de los temas estudiados. */
