@@ -1,6 +1,6 @@
 // GENERADO por tools/build-sw-manifest.mjs: no se edita a mano.
 // BUILD identifica esta versión de la app; FILES lleva la huella de cada archivo que se guarda en el móvil.
-const BUILD = '86071253e85d';
+const BUILD = 'f2dea1c1ee40';
 const FILES = {
   './css/base.css': 'a3dfaa62447a',
   './css/components/avatar.css': '84367a2dc03f',
@@ -146,10 +146,11 @@ const FILES = {
   './js/content/4-primaria/ingles/could/gen/choose-activity.js': '481c96c214da',
   './js/content/4-primaria/ingles/could/gen/choose-could.js': '0af68bbbeee4',
   './js/content/4-primaria/ingles/could/gen/short-answer.js': '42df847aaa28',
-  './js/content/4-primaria/ingles/could/gen/write-could.js': 'ff5eba47dab6',
+  './js/content/4-primaria/ingles/could/gen/write-could.js': '113d58087449',
   './js/content/4-primaria/ingles/could/index.js': 'aae73edb9e58',
   './js/content/4-primaria/ingles/could/lib/could-forms.js': 'b5f5af4f7b38',
   './js/content/4-primaria/ingles/could/lib/pick-activity.js': '9079c7397467',
+  './js/content/4-primaria/ingles/could/lib/present-hint.js': '1f90b0ebba9a',
   './js/content/4-primaria/ingles/could/lib/sentence.js': '697b806bdc9c',
   './js/content/4-primaria/ingles/could/study.js': 'e1a60d118aee',
   './js/content/4-primaria/ingles/food-drink/exercises.js': 'f168b6bca51c',
