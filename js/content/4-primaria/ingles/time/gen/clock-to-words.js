@@ -1,7 +1,7 @@
 import { pick, shuffle } from '../../../../../core/random.js';
 import { choiceQ } from '../../../../../exercises/make/choice.js';
 import { allTimes, timeWords } from '../../lib/time-words.js';
-import { clockSvg } from '../../lib/clock-svg.js';
+import { clockSvg } from '../../../../../shared/clock-svg.js';
 
 /** Clock drawing → choose the right English phrase. */
 export function clockToWords() {

@@ -10,8 +10,8 @@ const { buildSession } = await import(`${R}/exercises/session.js`);
 const M = `${R}/content/4-primaria/mates`;
 let n = 0; const ok = (m) => { n++; console.log('  ✓', m); };
 
-const right = { choice: () => 0, order: (q) => q.answer, number: (q) => q.answer, multi: (q) => q.fields.map((f) => f.answer), text: (q) => q.answers[0] };
-const TEMAS = { masa: 5, capacidad: 8, tiempo: 5, 'division-pasos': 5, redondear: 6 };
+const right = { choice: () => 0, order: (q) => q.answer, number: (q) => q.answer, multi: (q) => q.fields.map((f) => f.answer), text: (q) => q.answers[0], tap: (q) => q.items.map((it, i) => (it.correct ? i : -1)).filter((i) => i >= 0) };
+const TEMAS = { masa: 5, capacidad: 8, tiempo: 8, 'division-pasos': 5, redondear: 6 };
 
 for (const [id, minimo] of Object.entries(TEMAS)) {
   const { study } = await import(`${M}/${id}/study.js`);
@@ -31,6 +31,8 @@ for (const [id, minimo] of Object.entries(TEMAS)) {
     }
     if (q.type === 'order') assert.equal(new Set(q.answer).size, q.answer.length, `orden con repetidos · ${donde}`);
     if (q.type === 'number') assert.ok(Number.isFinite(q.answer), donde);
+    if (q.type === 'tap') { assert.equal(q.items.filter((it) => it.correct).length, 1, donde); assert.equal(new Set(q.items.map((it) => it.label)).size, q.items.length, `relojes repetidos · ${donde}`); assert.ok(q.items.every((it) => it.visual.startsWith('<svg')), donde); }
+    if (q.visual) assert.ok(q.visual.startsWith('<svg'), donde);
     if (q.type === 'rule') continue; // respuesta libre con regla: ya la prueba su propio test
     assert.ok(right[q.type], `tipo sin respuesta de prueba: ${q.type} · ${donde}`);
     assert.ok(K[q.type].check(q, right[q.type](q)), donde);

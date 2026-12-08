@@ -10,6 +10,8 @@ export const study = [
   ] },
   { tip: 'Hasta y media se dice «y»: las tres y cinco. Pasada la media se dice «menos»: las cuatro menos cinco.', label: 'Recuerda' },
 
+  { tip: 'Fíjate en la aguja corta (la hora) y en la larga (los minutos).', label: 'En el reloj de agujas' },
+
   { h: '24 horas' },
   { p: 'Un día tiene 24 horas. Por la tarde, la hora de 24 horas es la de 12 horas más 12.' },
   { list: ['1:30 de la tarde → 13:30', '8:20 de la tarde → 20:20', '9:15 de la mañana → 9:15'] },

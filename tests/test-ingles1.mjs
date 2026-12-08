@@ -14,7 +14,7 @@ const topics = await loadTopics('1-primaria', 'ingles');
 assert.equal(topics.length, 20); assert.ok(topics.every((t) => t.available)); console.log('✓ 1.º de Inglés tiene 20 temas con contenido');
 assert.equal(new Set(topics.map((t) => t.id)).size, 20);
 
-const right = { choice: () => 0, order: (q) => q.answer, text: (q) => q.answers[0], words: (q) => q.answer };
+const right = { choice: () => 0, order: (q) => q.answer, text: (q) => q.answers[0], words: (q) => q.answer, tap: (q) => q.items.map((it, i) => (it.correct ? i : -1)).filter((i) => i >= 0) };
 const t = texts('en');
 const wrongSimple = (q) => (q.type === 'choice' ? 1 : null);
 
@@ -48,4 +48,18 @@ for (const meta of topics) {
   assert.ok(seen.size >= exercises.length * 3 || generated === 0, `${meta.id}: poca variedad (${seen.size})`);
   for (let i = 0; i < 10; i++) for (const q of buildSession(exercises, 8)) assert.ok(questionView({ q, index: 0, total: 1, t, onChecked() {}, onContinue() {} }).nodes.length, meta.id);
   console.log(`✓ ${meta.id}: ${exercises.length} ejercicios, ${seen.size} preguntas distintas`);
+}
+
+// 1.º «time»: los relojes de agujas (elegir la frase y tocar el reloj)
+{
+  const { exercises } = await import(`${R}/content/1-primaria/ingles/time/exercises.js`);
+  for (const id of ['clock-to-words', 'phrase-to-clock']) {
+    const e = exercises.find((x) => x.id === id); assert.ok(e, id);
+    for (let i = 0; i < 200; i++) {
+      const q = e.generate();
+      if (q.type === 'tap') { assert.equal(q.items.filter((it) => it.correct).length, 1); assert.equal(new Set(q.items.map((it) => it.label)).size, q.items.length); assert.ok(q.items.every((it) => it.visual.startsWith('<svg'))); }
+      else { assert.ok(q.visual.startsWith('<svg')); assert.equal(new Set(q.options).size, q.options.length); }
+    }
+  }
+  console.log('✓ 1.º time: relojes de agujas (elegir y tocar)');
 }

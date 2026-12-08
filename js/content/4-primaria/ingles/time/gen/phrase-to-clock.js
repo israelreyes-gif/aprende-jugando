@@ -1,7 +1,7 @@
 import { pick, shuffle } from '../../../../../core/random.js';
 import { tapQ } from '../../../../../exercises/make/tap.js';
 import { allTimes, timeWords } from '../../lib/time-words.js';
-import { clockSvg } from '../../lib/clock-svg.js';
+import { clockSvg } from '../../../../../shared/clock-svg.js';
 
 /** English phrase → tap the matching clock. */
 export function phraseToClock() {
