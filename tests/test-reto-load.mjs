@@ -20,7 +20,7 @@ rows = [row('mates', mates[0]), row('mates', mates[1]), row('mates', 'no-existe'
 const r = await loadRetoTopics('p1', '4-primaria');
 assert.deepEqual(r.map((x) => x.topicId).sort(), [mates[0], mates[1]].sort()); console.log('✓ solo liberados, del curso, con contenido:', r.map((x) => x.topicId).join(', '));
 assert.ok(r.every((x) => x.subjectId === 'mates' && x.title && x.exercises.length > 0)); console.log('✓ cada tema trae título y ejercicios');
-rows = mates.map((id) => row('mates', id)); assert.equal((await loadRetoTopics('p1', '4-primaria')).length, 13); console.log('✓ los 13 de mates liberados → 13');
+rows = mates.map((id) => row('mates', id)); assert.equal((await loadRetoTopics('p1', '4-primaria')).length, 17); console.log('✓ los 17 de mates liberados → 17');
 
 // Solo cuentan los estudiados
 rows = [row('mates', mates[0]), row('mates', mates[1]), row('mates', mates[2])];

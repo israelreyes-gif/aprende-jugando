@@ -15,6 +15,10 @@ export const topics = [
   { id: 'problemas', emoji: '🧠', minutes: 6, load: () => import('./problemas/index.js') },
   { id: 'vocabulario', emoji: '📐', minutes: 8, load: () => import('./vocabulario/index.js') },
   { id: 'simetria', emoji: '🦋', minutes: 7, load: () => import('./simetria/index.js') },
+  { id: 'masa', emoji: '⚖️', minutes: 6, load: () => import('./masa/index.js') },
+  { id: 'capacidad', emoji: '🥛', minutes: 6, load: () => import('./capacidad/index.js') },
+  { id: 'tiempo', emoji: '⏰', minutes: 6, load: () => import('./tiempo/index.js') },
+  { id: 'division-pasos', emoji: '🪜', minutes: 6, load: () => import('./division-pasos/index.js') },
 ];
 
 /** Mix de preguntas de toda la asignatura (sin `unit`: mezcla todos los temas estudiados). */
