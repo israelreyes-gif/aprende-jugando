@@ -4,13 +4,15 @@ import { playFeedback } from '../../sounds/play-feedback.js';
 import { feedbackBox } from './feedback-box.js';
 import { progressMeter } from './progress-meter.js';
 import { questionTypes } from './question-types.js';
+import { whiteboard } from './whiteboard/whiteboard.js';
 
 /**
  * Una pregunta: enunciado, campo de respuesta, corrección y botón Comprobar/Siguiente.
  * onChecked(resultado) se llama al comprobar; onContinue() al pulsar Siguiente.
+ * board: si es true, añade debajo una pizarra nueva (desplegada) para hacer cuentas.
  * Devuelve { nodes, focus }.
  */
-export function questionView({ q, index, total, t, onChecked, onContinue }) {
+export function questionView({ q, index, total, t, onChecked, onContinue, board = false }) {
   const type = questionTypes[q.type];
   let value = null;
   let checked = false;
@@ -50,6 +52,7 @@ export function questionView({ q, index, total, t, onChecked, onContinue }) {
     h('div', { class: 'stack', style: { '--gap': '16px' } }, h('p', { class: 'question__prompt' }, q.prompt), q.visual ? visualNode(q.visual) : null, widget.el),
     feedback,
     action,
-  ];
+    board ? whiteboard() : null,
+  ].filter(Boolean);
   return { nodes, focus: widget.focus };
 }

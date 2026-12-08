@@ -1,0 +1,16 @@
+/* Pizarra de las preguntas */
+.board { border-radius: var(--radius); border: 2px solid var(--line); background: var(--surface); overflow: hidden; }
+.board__bar { display: flex; align-items: center; gap: 6px; padding: 8px 10px; }
+.board__title { flex: 1; display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 14px; color: var(--muted); }
+.board__tool {
+  appearance: none; flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  border: 2px solid var(--line); background: var(--surface); color: var(--muted); padding: 0;
+}
+.board__tool[aria-pressed="true"] { border-color: var(--primary); }
+.board__dot { width: 18px; height: 18px; border-radius: 50%; display: block; }
+.board__toggle { appearance: none; border: 0; background: none; font-weight: 800; font-size: 14px; color: var(--primary); padding: 8px 6px; min-height: 40px; }
+.board__area { position: relative; border-top: 2px solid var(--line); background: #FFFFFF; }
+.board__area[hidden] { display: none; }
+.board__canvas { display: block; width: 100%; height: 180px; touch-action: none; cursor: crosshair; -webkit-user-select: none; user-select: none; }
+.board__hint { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-weight: 700; color: var(--muted); pointer-events: none; }
+.board__hint[hidden] { display: none; }

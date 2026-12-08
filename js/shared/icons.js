@@ -14,6 +14,7 @@ const PATHS = {
   edit: 'M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4',
   trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
   bell: 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',
+  eraser: 'M4 16l9-9a2 2 0 0 1 3 0l3 3a2 2 0 0 1 0 3l-6 6H8zM9 11l5 5M8 20h12',
   // Asignaturas
   mates: 'M7 3v8M3 7h8M14 7h7M4 14l7 7M11 14l-7 7M14 16h7M14 20h7',
   sociales: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',

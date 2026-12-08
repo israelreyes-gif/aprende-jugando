@@ -1,6 +1,6 @@
 // GENERADO por tools/build-sw-manifest.mjs: no se edita a mano.
 // BUILD identifica esta versión de la app; FILES lleva la huella de cada archivo que se guarda en el móvil.
-const BUILD = '030a91399a16';
+const BUILD = 'ee33c0c249cf';
 const FILES = {
   './css/base.css': 'a3dfaa62447a',
   './css/components/avatar.css': '84367a2dc03f',
@@ -30,6 +30,7 @@ const FILES = {
   './css/components/sync-card.css': '1d00738b3308',
   './css/components/tabs.css': 'ee24de7137d1',
   './css/components/utilities.css': '0b2430c937de',
+  './css/components/whiteboard.css': '5958fc4ad97c',
   './css/fonts.css': '1d382e8416aa',
   './css/screens/home.css': '471c3093c187',
   './css/screens/points.css': '7836a1ca0921',
@@ -55,7 +56,7 @@ const FILES = {
   './icons/mochila-halloween.svg': 'ffd9bb0588d8',
   './icons/mochila-navidad.svg': '2abb40651667',
   './icons/mochila.svg': '71b56d2379bd',
-  './index.html': '04504a0f42af',
+  './index.html': '9145d38c8b53',
   './js/config.js': '8cb1a6ab4b83',
   './js/content/1-primaria/ingles/adjectives/exercises.js': '54d8d68296ce',
   './js/content/1-primaria/ingles/adjectives/index.js': 'aae73edb9e58',
@@ -648,11 +649,13 @@ const FILES = {
   './js/features/points/ui/report-points.js': '3cef3948e66e',
   './js/features/practice/feedback-box.js': '9d7ad2474dc9',
   './js/features/practice/leave-guard.js': 'e192db0f2934',
-  './js/features/practice/practice.screen.js': '89bedc08f62b',
+  './js/features/practice/practice.screen.js': '210b891d1dca',
   './js/features/practice/progress-meter.js': '2419e36ffd63',
   './js/features/practice/question-types.js': 'e4eee328d54f',
-  './js/features/practice/question-view.js': '714b11b41c11',
+  './js/features/practice/question-view.js': '7d7c61b0d886',
   './js/features/practice/result-view.js': '30a18f221133',
+  './js/features/practice/whiteboard/draw-engine.js': 'c337b6f4b0f7',
+  './js/features/practice/whiteboard/whiteboard.js': '3a2cafcb8a79',
   './js/features/profiles/color-picker.js': 'd8df36921318',
   './js/features/profiles/completion-bar.js': 'bdabd520437f',
   './js/features/profiles/course-field.js': '655ad1f15304',
@@ -737,7 +740,7 @@ const FILES = {
   './js/shared/i18n.js': '46762857b6f5',
   './js/shared/i18n/en.js': '7cbac7bcccf9',
   './js/shared/i18n/es.js': '2f6279af91e8',
-  './js/shared/icons.js': 'b93b927207d6',
+  './js/shared/icons.js': 'e330861c8a30',
   './js/shared/loading-view.js': '313cf08ff3b0',
   './js/shared/locked-view.js': 'a449d6ec546f',
   './js/shared/mascot.js': '100bc6d87f67',

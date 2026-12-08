@@ -146,6 +146,8 @@ Mates 4.º, medidas (fotos de su libro y de su cuaderno): temas `masa` (g, kg y 
 
 ## Mix de preguntas
 
+**Pizarra** (4.º, solo en los ejercicios de cada tema; no en Mix ni en el reto): bajo el botón Comprobar hay una pizarra para escribir con el dedo o el lápiz, con 3 lápices, goma, borrar todo y ocultar. Sale desplegada en cada pregunta y no guarda nada ni lo envía (la zona de padres no la ve). Archivos: `js/features/practice/whiteboard/` (`draw-engine.js`, `whiteboard.js`), `css/components/whiteboard.css`; se activa con `board` en `questionView` desde `practice.screen.js`. Prueba: `tests/test-pizarra.mjs`.
+
 Al final de una unidad (pestaña Ejercicios) hay una tarjeta «Mix» que mezcla preguntas de los temas de esa unidad: solo los **liberados y estudiados** (y nunca las lecturas, que llevan `inMix: false`). Puntúa como los ejercicios normales (+1/−1 por pregunta y ±5 de bonus **una sola vez** por mix) y guarda **una sesión `kind: 'mix'` por tema**, así cuenta en las estadísticas y en la regla del 75 % de cada tema. No se puede retomar a medias.
 
 Se declara en el índice de la asignatura, sin tocar nada más:
