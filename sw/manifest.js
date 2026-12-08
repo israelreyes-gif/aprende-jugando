@@ -1,6 +1,6 @@
 // GENERADO por tools/build-sw-manifest.mjs: no se edita a mano.
 // BUILD identifica esta versión de la app; FILES lleva la huella de cada archivo que se guarda en el móvil.
-const BUILD = 'ee33c0c249cf';
+const BUILD = '2f7f199eb21c';
 const FILES = {
   './css/base.css': 'a3dfaa62447a',
   './css/components/avatar.css': '84367a2dc03f',
@@ -30,7 +30,7 @@ const FILES = {
   './css/components/sync-card.css': '1d00738b3308',
   './css/components/tabs.css': 'ee24de7137d1',
   './css/components/utilities.css': '0b2430c937de',
-  './css/components/whiteboard.css': '5958fc4ad97c',
+  './css/components/whiteboard.css': '4631187a0af6',
   './css/fonts.css': '1d382e8416aa',
   './css/screens/home.css': '471c3093c187',
   './css/screens/points.css': '7836a1ca0921',
@@ -654,8 +654,9 @@ const FILES = {
   './js/features/practice/question-types.js': 'e4eee328d54f',
   './js/features/practice/question-view.js': '7d7c61b0d886',
   './js/features/practice/result-view.js': '30a18f221133',
+  './js/features/practice/whiteboard/board-size.js': '19f5e7f425b0',
   './js/features/practice/whiteboard/draw-engine.js': 'c337b6f4b0f7',
-  './js/features/practice/whiteboard/whiteboard.js': '3a2cafcb8a79',
+  './js/features/practice/whiteboard/whiteboard.js': '5d974bb5d078',
   './js/features/profiles/color-picker.js': 'd8df36921318',
   './js/features/profiles/completion-bar.js': 'bdabd520437f',
   './js/features/profiles/course-field.js': '655ad1f15304',

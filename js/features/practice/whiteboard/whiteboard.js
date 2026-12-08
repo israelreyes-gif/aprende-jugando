@@ -1,5 +1,6 @@
 import { h } from '../../../core/dom.js';
 import { icon } from '../../../shared/icons.js';
+import { INITIAL_HEIGHT, canGrow, grownHeight, heightAfterTouch } from './board-size.js';
 import { PENS, createDrawing } from './draw-engine.js';
 
 /**
@@ -22,7 +23,10 @@ export function whiteboard() {
     return engine;
   };
   const hint = h('p', { class: 'board__hint', 'aria-hidden': 'true' }, 'Escribe aquí tus cuentas');
-  const area = h('div', { class: 'board__area' }, canvas, hint);
+  const paper = h('div', { class: 'board__paper' }, canvas, hint);
+  const more = h('button', { class: 'board__more', type: 'button' }, 'Más espacio');
+  const area = h('div', { class: 'board__area' }, paper, more);
+  let height = INITIAL_HEIGHT;
   const tools = [];
 
   const select = (btn, apply) => {
@@ -45,6 +49,13 @@ export function whiteboard() {
   const root = h('section', { class: 'board', lang: 'es', 'aria-label': 'Pizarra' }, bar, area);
 
   let ratio = 1;
+  function setHeight(next) {
+    if (next === height) return;
+    height = next;
+    canvas.style.height = `${height}px`;
+    more.hidden = !canGrow(height);
+    fit();
+  }
   function fit() {
     const box = canvas.getBoundingClientRect();
     if (!ctx || !box.width) return;
@@ -69,17 +80,24 @@ export function whiteboard() {
     fit();
     canvas.setPointerCapture?.(event.pointerId);
     hint.hidden = true;
-    d.start(...point(event));
+    const [x, y] = point(event);
+    setHeight(heightAfterTouch(height, y));
+    d.start(x, y);
   });
   canvas.addEventListener('pointermove', (event) => {
-    if (engine?.isDrawing()) engine.move(...point(event));
+    if (!engine?.isDrawing()) return;
+    const [x, y] = point(event);
+    setHeight(heightAfterTouch(height, y));
+    engine.move(x, y);
   });
   for (const name of ['pointerup', 'pointercancel']) canvas.addEventListener(name, () => engine?.end());
 
   clearAll.addEventListener('click', () => {
     engine?.clear(canvas.width, canvas.height);
     hint.hidden = false;
+    setHeight(INITIAL_HEIGHT);
   });
+  more.addEventListener('click', () => setHeight(grownHeight(height)));
   toggle.addEventListener('click', () => {
     const open = area.hidden;
     area.hidden = !open;

@@ -23,10 +23,18 @@ d.setEraser(); d.start(0, 0); assert.equal(ctx.globalCompositeOperation, 'destin
 d.end(); d.setPen(PENS[1].color); assert.ok(!d.isErasing()); ok('motor: goma y vuelta al lápiz');
 d.clear(100, 50); assert.ok(calls.some((c) => c[0] === 'clearRect' && c[3] === 100 && c[4] === 50)); ok('motor: borrar todo');
 
+// Tamaño
+const S = await import('../js/features/practice/whiteboard/board-size.js');
+assert.equal(S.heightAfterTouch(180, 100), 180); assert.equal(S.heightAfterTouch(180, 160), 330); ok('tamaño: crece solo al escribir cerca del borde de abajo');
+assert.equal(S.grownHeight(800), 900); assert.equal(S.grownHeight(900), 900); assert.equal(S.heightAfterTouch(900, 899), 900); assert.ok(!S.canGrow(900)); assert.ok(S.canGrow(750)); ok('tamaño: nunca pasa del máximo');
+
 // Panel
 const b = whiteboard(); document.body.replaceChildren(b);
 const area = b.querySelector('.board__area'); const toggle = b.querySelector('.board__toggle');
 assert.ok(!area.hidden && toggle.getAttribute('aria-expanded') === 'true'); ok('panel: empieza desplegado');
+const canvas = b.querySelector('canvas'); const more = b.querySelector('.board__more');
+more.click(); assert.equal(canvas.style.height, '330px'); more.click(); more.click(); more.click(); more.click(); more.click(); more.click(); assert.equal(canvas.style.height, '900px'); assert.ok(more.hidden);
+b.querySelector('[aria-label="Borrar todo"]').click(); assert.equal(canvas.style.height, '180px'); assert.ok(!more.hidden); ok('panel: «Más espacio» agranda hasta el máximo y «Borrar todo» vuelve al tamaño inicial');
 toggle.click(); assert.ok(area.hidden && toggle.textContent === 'Mostrar'); toggle.click(); assert.ok(!area.hidden && toggle.textContent === 'Ocultar'); ok('panel: se oculta y se muestra');
 const tools = [...b.querySelectorAll('.board__tool')]; assert.equal(tools.length, 5);
 tools[1].click(); assert.equal(tools[1].getAttribute('aria-pressed'), 'true'); assert.equal(tools[0].getAttribute('aria-pressed'), 'false'); ok('panel: el lápiz elegido queda marcado');
