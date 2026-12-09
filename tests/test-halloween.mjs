@@ -35,7 +35,7 @@ for (const [iso, hall] of dates) {
     const src = await page.locator('.celebration__mascot').first().getAttribute('src').catch(() => null);
     check(`${iso} celebración`, src === want);
     const confetti = (await page.locator('.celebration__confetti').first().innerText()).replace(/\s+/g, '');
-    check(`${iso} confeti (${confetti})`, confetti === (xm ? '❄️🎅⛄🎄❄️⭐🎁❄️🎅⛄🎄❄️⭐🎁❄️🎄' : hall ? '🦇🎃👻🕷️🦇🎃👻🕷️🦇🎃👻🕷️🦇🕷️👻🎃' : '🎉⭐✨🎊⭐✨🎈🎉⭐🎊✨🎈🎉⭐🎊✨'));
+    check(`${iso} confeti (${confetti})`, confetti === (xm ? '❄️🦌⛄🎄❄️⭐🎁❄️🔔⛄🎄❄️⭐🎁❄️🎄' : hall ? '🦇🎃👻🕷️🦇🎃👻🕷️🦇🎃👻🕷️🦇🕷️👻🎃' : '🎉⭐✨🎊⭐✨🎈🎉⭐🎊✨🎈🎉⭐🎊✨'));
     
   }
   await ctx.close();

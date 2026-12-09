@@ -1,6 +1,6 @@
 // GENERADO por tools/build-sw-manifest.mjs: no se edita a mano.
 // BUILD identifica esta versión de la app; FILES lleva la huella de cada archivo que se guarda en el móvil.
-const BUILD = '2f7f199eb21c';
+const BUILD = '40fd61bbbd79';
 const FILES = {
   './css/base.css': 'a3dfaa62447a',
   './css/components/avatar.css': '84367a2dc03f',
@@ -641,7 +641,7 @@ const FILES = {
   './js/features/points/ui/announce-level-up.js': '1eb80cd85110',
   './js/features/points/ui/celebrate-studied.js': 'fcc2a4c1aeef',
   './js/features/points/ui/celebration.js': '401e36fb8728',
-  './js/features/points/ui/confetti-set.js': '8947840f49ca',
+  './js/features/points/ui/confetti-set.js': 'a864cb0de375',
   './js/features/points/ui/course-meter.js': '180898f8762f',
   './js/features/points/ui/level-card.js': '88f699130f98',
   './js/features/points/ui/points-burst.js': 'a0755b37f4b7',

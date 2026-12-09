@@ -1,7 +1,7 @@
 import { isHalloween, isChristmas } from '../../../shared/seasons.js';
 
 const NORMAL = ['🎉', '⭐', '✨', '🎊', '⭐', '✨', '🎈', '🎉', '⭐', '🎊', '✨', '🎈', '🎉', '⭐', '🎊', '✨'];
-const CHRISTMAS = ['❄️', '🎅', '⛄', '🎄', '❄️', '⭐', '🎁', '❄️', '🎅', '⛄', '🎄', '❄️', '⭐', '🎁', '❄️', '🎄'];
+const CHRISTMAS = ['❄️', '🦌', '⛄', '🎄', '❄️', '⭐', '🎁', '❄️', '🔔', '⛄', '🎄', '❄️', '⭐', '🎁', '❄️', '🎄'];
 const HALLOWEEN = ['🦇', '🎃', '👻', '🕷️', '🦇', '🎃', '👻', '🕷️', '🦇', '🎃', '👻', '🕷️', '🦇', '🕷️', '👻', '🎃'];
 
 /** Los emojis que caen en la celebración: 16 de confeti; en Halloween y Navidad 16 de cada temporada. */
