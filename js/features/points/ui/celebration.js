@@ -1,4 +1,5 @@
 import { h } from '../../../core/dom.js';
+import { confettiPiece } from './confetti-piece.js';
 import { confettiSet } from './confetti-set.js';
 import { pointsLines } from './points-lines.js';
 
@@ -24,7 +25,7 @@ export function showCelebration({ theme = 'gold', art, eyebrow, big, title, bubb
     const overlay = h(
       'div',
       { class: `celebration celebration--${theme}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
-      h('div', { class: 'celebration__confetti', 'aria-hidden': 'true' }, confettiSet().map((emoji, i) => h('span', { class: `confetti confetti--${i + 1}` }, emoji))),
+      h('div', { class: 'celebration__confetti', 'aria-hidden': 'true' }, confettiSet().map((emoji, i) => h('span', { class: `confetti confetti--${i + 1}` }, confettiPiece(emoji)))),
       h(
         'div',
         { class: 'celebration__body' },

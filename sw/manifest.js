@@ -1,6 +1,6 @@
 // GENERADO por tools/build-sw-manifest.mjs: no se edita a mano.
 // BUILD identifica esta versión de la app; FILES lleva la huella de cada archivo que se guarda en el móvil.
-const BUILD = '40fd61bbbd79';
+const BUILD = '5ec7f4166ce6';
 const FILES = {
   './css/base.css': 'a3dfaa62447a',
   './css/components/avatar.css': '84367a2dc03f',
@@ -33,7 +33,7 @@ const FILES = {
   './css/components/whiteboard.css': '4631187a0af6',
   './css/fonts.css': '1d382e8416aa',
   './css/screens/home.css': '471c3093c187',
-  './css/screens/points.css': '7836a1ca0921',
+  './css/screens/points.css': '3f900278c509',
   './css/screens/practice.css': 'c3786baa55d2',
   './css/screens/result.css': '90e1ed773227',
   './css/screens/reto.css': '6d3f06621821',
@@ -56,6 +56,7 @@ const FILES = {
   './icons/mochila-halloween.svg': 'ffd9bb0588d8',
   './icons/mochila-navidad.svg': '2abb40651667',
   './icons/mochila.svg': '71b56d2379bd',
+  './icons/papa-noel.svg': '9d27f9197372',
   './index.html': '9145d38c8b53',
   './js/config.js': '8cb1a6ab4b83',
   './js/content/1-primaria/ingles/adjectives/exercises.js': '54d8d68296ce',
@@ -640,8 +641,9 @@ const FILES = {
   './js/features/points/summarize-points.js': '435347fdfb3f',
   './js/features/points/ui/announce-level-up.js': '1eb80cd85110',
   './js/features/points/ui/celebrate-studied.js': 'fcc2a4c1aeef',
-  './js/features/points/ui/celebration.js': '401e36fb8728',
-  './js/features/points/ui/confetti-set.js': 'a864cb0de375',
+  './js/features/points/ui/celebration.js': '6cda4552a3b4',
+  './js/features/points/ui/confetti-piece.js': 'd6d72b5af091',
+  './js/features/points/ui/confetti-set.js': '16181dfe4600',
   './js/features/points/ui/course-meter.js': '180898f8762f',
   './js/features/points/ui/level-card.js': '88f699130f98',
   './js/features/points/ui/points-burst.js': 'a0755b37f4b7',

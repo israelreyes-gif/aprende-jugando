@@ -35,8 +35,9 @@ for (const [iso, hall] of dates) {
     const src = await page.locator('.celebration__mascot').first().getAttribute('src').catch(() => null);
     check(`${iso} celebración`, src === want);
     const confetti = (await page.locator('.celebration__confetti').first().innerText()).replace(/\s+/g, '');
-    check(`${iso} confeti (${confetti})`, confetti === (xm ? '❄️🦌⛄🎄❄️⭐🎁❄️🔔⛄🎄❄️⭐🎁❄️🎄' : hall ? '🦇🎃👻🕷️🦇🎃👻🕷️🦇🎃👻🕷️🦇🕷️👻🎃' : '🎉⭐✨🎊⭐✨🎈🎉⭐🎊✨🎈🎉⭐🎊✨'));
-    
+    check(`${iso} confeti (${confetti})`, confetti === (xm ? '❄️⛄🎄❄️⭐🎁❄️🔔⛄🎄❄️⭐🎁❄️🦌' : hall ? '🦇🎃👻🕷️🦇🎃👻🕷️🦇🎃👻🕷️🦇🕷️👻🎃' : '🎉⭐✨🎊⭐✨🎈🎉⭐🎊✨🎈🎉⭐🎊✨'));
+    const santa = page.locator('.celebration__confetti img.confetti__img');
+    check(`${iso} Papá Noel de confeti`, (await santa.count()) === (xm ? 1 : 0) && (!xm || await santa.first().evaluate((i) => i.complete && i.naturalWidth > 0)));
   }
   await ctx.close();
 }
