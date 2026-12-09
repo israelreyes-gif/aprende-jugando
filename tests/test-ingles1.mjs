@@ -11,8 +11,8 @@ const { texts } = await import(`${R}/shared/i18n.js`);
 const { renderBlocks } = await import(`${R}/features/study/lesson-blocks.js`);
 
 const topics = await loadTopics('1-primaria', 'ingles');
-assert.equal(topics.length, 20); assert.ok(topics.every((t) => t.available)); console.log('✓ 1.º de Inglés tiene 20 temas con contenido');
-assert.equal(new Set(topics.map((t) => t.id)).size, 20);
+assert.equal(topics.length, 21); assert.ok(topics.every((t) => t.available)); console.log('✓ 1.º de Inglés tiene 21 temas con contenido');
+assert.equal(new Set(topics.map((t) => t.id)).size, 21);
 
 const right = { choice: () => 0, order: (q) => q.answer, text: (q) => q.answers[0], words: (q) => q.answer, tap: (q) => q.items.map((it, i) => (it.correct ? i : -1)).filter((i) => i >= 0) };
 const t = texts('en');
@@ -62,4 +62,22 @@ for (const meta of topics) {
     }
   }
   console.log('✓ 1.º time: relojes de agujas (elegir y tocar)');
+}
+
+// 1.º «how-much-many»: much/many correctos, traducciones con género y respuestas del ejercicio 8
+{
+  const { muchOrMany, priceOrAmount, questionMeaning, writeQuestion, answerQuantity } = await import(`${R}/content/1-primaria/ingles/how-much-many/gens.js`);
+  const { UNCOUNTABLE, COUNTABLE } = await import(`${R}/content/1-primaria/ingles/how-much-many/items.js`);
+  for (let i = 0; i < 300; i++) {
+    const q = muchOrMany(); const un = q.prompt.endsWith('is there?');
+    assert.deepEqual([...q.options].sort(), ['many', 'much']);
+    const word = q.prompt.replace(/^How ___ /, '').replace(/ (is|are) there\?$/, '');
+    assert.ok(un ? UNCOUNTABLE.some((n) => n.en === word) : COUNTABLE.some((n) => n.en === word), q.prompt);
+    assert.ok(q.explain.includes(un ? 'How much' : 'How many'), q.explain);
+    for (const g of [priceOrAmount, questionMeaning, writeQuestion, answerQuantity]) assert.ok(!/undefined|NaN/.test(JSON.stringify(g())));
+  }
+  const es = new Set(); for (let i = 0; i < 400; i++) es.add(writeQuestion().prompt);
+  assert.ok([...es].some((p) => p.includes('¿Cuántas cebollas hay?')) && [...es].some((p) => p.includes('¿Cuánta agua hay?')) && [...es].some((p) => p.includes('¿Cuánto zumo de naranja hay?')) && [...es].some((p) => p.includes('¿Cuánto cuesta la ensalada?')));
+  assert.ok(![...es].some((p) => /Cuántos (cebollas|zanahorias|patatas)|Cuántas (huevos|tomates|sándwiches)|Cuánto (agua|leche|carne|sopa|limonada)|Cuánta (vino|queso|pan|café)/.test(p)), 'género mal');
+  console.log('✓ 1.º how-much-many: much/many, género en español y respuestas');
 }

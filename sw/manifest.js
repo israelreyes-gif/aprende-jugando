@@ -1,6 +1,6 @@
 // GENERADO por tools/build-sw-manifest.mjs: no se edita a mano.
 // BUILD identifica esta versión de la app; FILES lleva la huella de cada archivo que se guarda en el móvil.
-const BUILD = '5ec7f4166ce6';
+const BUILD = '102695988f7b';
 const FILES = {
   './css/base.css': 'a3dfaa62447a',
   './css/components/avatar.css': '84367a2dc03f',
@@ -80,7 +80,12 @@ const FILES = {
   './js/content/1-primaria/ingles/have-got/exercises.js': 'f5583064ca04',
   './js/content/1-primaria/ingles/have-got/index.js': 'aae73edb9e58',
   './js/content/1-primaria/ingles/have-got/study.js': 'd59d24f253bf',
-  './js/content/1-primaria/ingles/index.js': 'd3b52a657969',
+  './js/content/1-primaria/ingles/how-much-many/exercises.js': '44f14ec6a0d4',
+  './js/content/1-primaria/ingles/how-much-many/gens.js': 'bf6937ca66c3',
+  './js/content/1-primaria/ingles/how-much-many/index.js': 'aae73edb9e58',
+  './js/content/1-primaria/ingles/how-much-many/items.js': '1c4649f641ff',
+  './js/content/1-primaria/ingles/how-much-many/study.js': 'd128d1a4967d',
+  './js/content/1-primaria/ingles/index.js': '773cd4a55b99',
   './js/content/1-primaria/ingles/jobs/exercises.js': 'dadf7cb2d54d',
   './js/content/1-primaria/ingles/jobs/index.js': 'aae73edb9e58',
   './js/content/1-primaria/ingles/jobs/study.js': 'd93bd39fd338',
@@ -98,6 +103,7 @@ const FILES = {
   './js/content/1-primaria/ingles/lib/vocab/jobs.js': 'a7d7fd8c9adc',
   './js/content/1-primaria/ingles/lib/vocab/numbers.js': 'b789ab4504c6',
   './js/content/1-primaria/ingles/lib/vocab/plurals.js': '05a9ae399f1e',
+  './js/content/1-primaria/ingles/lib/vocab/quiet-safe.js': '44d922234921',
   './js/content/1-primaria/ingles/lib/wrongs.js': 'e47973248897',
   './js/content/1-primaria/ingles/numbers-0-20/exercises.js': '4bb9af2b3cf1',
   './js/content/1-primaria/ingles/numbers-0-20/index.js': 'aae73edb9e58',
