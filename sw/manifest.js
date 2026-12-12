@@ -1,6 +1,6 @@
 // GENERADO por tools/build-sw-manifest.mjs: no se edita a mano.
 // BUILD identifica esta versión de la app; FILES lleva la huella de cada archivo que se guarda en el móvil.
-const BUILD = '102695988f7b';
+const BUILD = '1ff8c8e51f47';
 const FILES = {
   './css/base.css': 'a3dfaa62447a',
   './css/components/avatar.css': '84367a2dc03f',
@@ -692,9 +692,10 @@ const FILES = {
   './js/features/reto/diamonds/notice-seen.js': '283f405e34f7',
   './js/features/reto/diamonds/notice-texts.js': 'be67c2a21504',
   './js/features/reto/diamonds/shield-balance.js': '0f9e759374c0',
+  './js/features/reto/diamonds/shield-error-text.js': '56ad1f760d90',
   './js/features/reto/diamonds/streak-alert.js': '0947193139d0',
   './js/features/reto/diamonds/streak-notices.js': '13912c485d9c',
-  './js/features/reto/diamonds/use-diamond.js': '09753dbe06a2',
+  './js/features/reto/diamonds/use-diamond.js': '0e2f1a45ab57',
   './js/features/reto/load-reto-topics.js': '6a8309bd2027',
   './js/features/reto/load-streak.js': '51eb2fa82c1a',
   './js/features/reto/plan/item-supplier.js': '9e1dc92cc083',
