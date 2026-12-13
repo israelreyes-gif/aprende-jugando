@@ -22,6 +22,7 @@ export const topics = [
   { id: 'there-is-are', emoji: '👀', minutes: 5, load: () => import('./there-is-are/index.js') },
   { id: 'time', emoji: '⏰', minutes: 5, load: () => import('./time/index.js') },
   { id: 'how-much-many', emoji: '🛒', minutes: 5, load: () => import('./how-much-many/index.js') },
+  { id: 'vocabulary', emoji: '📖', minutes: 8, load: () => import('./vocabulary/index.js') },
 ];
 
 /** Mix de preguntas de toda la asignatura (1.º no tiene unidades): `size` preguntas de los temas estudiados. */
