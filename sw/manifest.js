@@ -1,6 +1,6 @@
 // GENERADO por tools/build-sw-manifest.mjs: no se edita a mano.
 // BUILD identifica esta versión de la app; FILES lleva la huella de cada archivo que se guarda en el móvil.
-const BUILD = '1ff8c8e51f47';
+const BUILD = '98eaf43e0456';
 const FILES = {
   './css/base.css': 'a3dfaa62447a',
   './css/components/avatar.css': '84367a2dc03f',
@@ -424,9 +424,12 @@ const FILES = {
   './js/content/4-primaria/sciences/digestive/figures.js': '7c9bb76157d7',
   './js/content/4-primaria/sciences/digestive/index.js': 'aae73edb9e58',
   './js/content/4-primaria/sciences/digestive/study.js': '90e9600aacb7',
-  './js/content/4-primaria/sciences/excretory/exercises.js': '7b9ba8cea1eb',
+  './js/content/4-primaria/sciences/excretory/exercises.js': '0054eb970351',
   './js/content/4-primaria/sciences/excretory/figures.js': 'fe54810f5219',
   './js/content/4-primaria/sciences/excretory/index.js': 'aae73edb9e58',
+  './js/content/4-primaria/sciences/excretory/more-choice.js': '12fd060e8470',
+  './js/content/4-primaria/sciences/excretory/more-truefalse.js': 'e59ab48b2e44',
+  './js/content/4-primaria/sciences/excretory/more-write.js': 'b87f94b27728',
   './js/content/4-primaria/sciences/excretory/study.js': 'ff61a196bbfe',
   './js/content/4-primaria/sciences/heart-vessels/exercises.js': '7708d0f6b848',
   './js/content/4-primaria/sciences/heart-vessels/figures.js': 'f87561201342',

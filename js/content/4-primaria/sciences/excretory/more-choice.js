@@ -1,0 +1,31 @@
+import { choiceQ } from '../../../../exercises/make/choice.js';
+
+// Preguntas nuevas (dic. 2026) sacadas solo del texto de study.js. Las opciones falsas son partes del mismo sistema,
+// para que no se acierte por descarte sin leer.
+export const moreChoice = [
+  { id: 'm-ureters-n', ...choiceQ('How many ureters do we have?', 'two', ['one', 'three', 'four'], 'We have two ureters, one for each kidney.') },
+  { id: 'm-bladder-n', ...choiceQ('How many bladders do we have?', 'one', ['two', 'three', 'four'], 'We have only one bladder.') },
+  { id: 'm-urethra-n', ...choiceQ('How many urethras do we have?', 'one', ['two', 'three', 'four'], 'We have only one urethra.') },
+  { id: 'm-store', ...choiceQ('Which organ holds the urine until we go to the toilet?', 'the bladder', ['the kidneys', 'the ureters', 'the urethra'], 'The urine is stored in the bladder until we go to the toilet.') },
+  { id: 'm-out', ...choiceQ('Which part carries the urine out of the body?', 'the urethra', ['the ureters', 'the kidneys', 'the bladder'], 'The urethra carries the urine from the bladder out of the body.') },
+  { id: 'm-first', ...choiceQ('Which part of the urinary system makes the urine?', 'the kidneys', ['the ureters', 'the bladder', 'the urethra'], 'The kidneys clean the blood and make the urine.') },
+  { id: 'm-between-1', ...choiceQ('Which parts are between the kidneys and the bladder?', 'the ureters', ['the urethra', 'the sweat glands', 'the lungs'], 'The ureters carry the urine from the kidneys to the bladder.') },
+  { id: 'm-between-2', ...choiceQ('Which part is between the bladder and the outside of the body?', 'the urethra', ['the ureters', 'the kidneys', 'the sweat glands'], 'The urethra carries the urine from the bladder out of the body.') },
+  { id: 'm-goes', ...choiceQ('Where does the urine go when it leaves the kidneys?', 'to the bladder', ['to the urethra', 'to the brain', 'to the skin'], 'The urine is sent to the bladder through the ureters.') },
+  { id: 'm-colour', ...choiceQ('What colour are the kidneys?', 'dark red', ['bright yellow', 'light green', 'white'], 'The kidneys are dark red and bean-shaped.') },
+  { id: 'm-full', ...choiceQ('When the bladder is full, it sends a message to the brain that it is...', 'full', ['empty', 'cold', 'broken'], 'The bladder sends a message to the brain that it is full, and we must go to the toilet.') },
+  { id: 'm-made-of', ...choiceQ('The urine is made with toxins and...', 'excess water', ['oxygen', 'nutrients', 'food'], 'The kidneys make the urine with toxins and excess water (95%).') },
+  { id: 'm-toxins', ...choiceQ('What are toxins?', 'waste substances that are dangerous for our body', ['nutrients that the body needs', 'tubes inside the kidneys', 'parts of the skin'], 'Toxins are waste substances dangerous for our body.') },
+  { id: 'm-system', ...choiceQ('Which system filters the blood and creates urine?', 'the urinary system', ['the sweat glands', 'the respiratory system', 'the digestive system'], 'The urinary system filters blood and creates urine as a waste by-product.') },
+  { id: 'm-not-urinary', ...choiceQ('Which one is NOT part of the urinary system?', 'the sweat glands', ['the kidneys', 'the bladder', 'the ureters'], 'The sweat glands are part of the excretory system, but not of the urinary system.') },
+  { id: 'm-part-excretory', ...choiceQ('Which one is part of the excretory system but NOT of the urinary system?', 'the sweat glands', ['the kidneys', 'the bladder', 'the urethra'], 'The excretory system is made up of the urinary system and the sweat glands.') },
+  { id: 'm-notwaste-1', ...choiceQ('Choose the one that is NOT waste:', 'nutrients', ['sweat', 'faeces', 'carbon dioxide'], 'Nutrients are not waste: the body needs them.') },
+  { id: 'm-notwaste-2', ...choiceQ('Which of these is NOT a waste substance?', 'food', ['urine', 'sweat', 'carbon dioxide'], 'Food is not waste: the body needs it.') },
+  { id: 'm-skin-waste', ...choiceQ('Which waste substance leaves the body through the skin?', 'sweat', ['urine', 'faeces', 'carbon dioxide'], 'We lose sweat through the skin, thanks to the sweat glands.') },
+  { id: 'm-lungs-waste', ...choiceQ('Which waste substance leaves the body through the lungs?', 'carbon dioxide', ['sweat', 'urine', 'faeces'], 'The respiratory system releases carbon dioxide.') },
+  { id: 'm-coiled', ...choiceQ('The body of a sweat gland is made up of...', 'a coiled tube', ['a muscular balloon', 'a bean-shaped organ', 'a straight bone'], 'The body of the gland is made up of a coiled tube, surrounded by a good blood supply.') },
+  { id: 'm-blood-supply', ...choiceQ('What surrounds the coiled tube of a sweat gland?', 'a good blood supply', ['a layer of bone', 'a lot of urine', 'a big muscle'], 'The coiled tube is surrounded by a good blood supply.') },
+  { id: 'm-palms', ...choiceQ('Where else, apart from throughout the skin, are sweat glands found?', 'in the palms of the hands', ['inside the bladder', 'inside the kidneys', 'inside the ureters'], 'Sweat glands are also found in the soles of the feet and the palms of the hands.') },
+  { id: 'm-exercise', ...choiceQ('When we do exercise, the sweat rate...', 'increases', ['decreases', 'stops', 'does not change'], 'Exercise raises the temperature and increases the sweat rate and the skin blood flow.') },
+  { id: 'm-hot', ...choiceQ('In a hot environment, the skin blood flow...', 'increases', ['decreases', 'stops', 'does not change'], 'A hot environment increases the sweat rate and the skin blood flow.') },
+];

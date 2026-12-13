@@ -150,6 +150,8 @@ Mates 4.º, medidas (fotos de su libro y de su cuaderno): temas `masa` (g, kg y 
 
 1.º Inglés `how-much-many` 🛒 (fotos de su cuaderno: How much / How many, el ejercicio 8 de la pág. 29 y 16 palabras de vocabulario en `lib/vocab/quiet-safe.js`): elegir much o many, precio o cantidad, significado y escribir la pregunta, responder con there is / there are, y vocabulario. Los nombres (`items.js`) tienen género para decir cuánto/a o cuántos/as; orange juice, sandwiches, salad y cheese salen del cuaderno y el resto son comida que ya conoce. «There are two kg» se acepta tal como lo escribió (y también «kilos»). No incluye la nota «Is that it?». Título en `topic_titles`: `1-primaria|ingles|how-much-many`. Prueba en `tests/test-ingles1.mjs`.
 
+4.º Ciencias `excretory`: de 42 a 91 preguntas (dic. 2026). Las nuevas están en `more-choice.js`, `more-truefalse.js` y `more-write.js` (sacadas solo de `study.js`; las opciones falsas son partes del mismo sistema para que no se acierte por descarte). Verdadero/falso equilibrado (8 verdaderas y 9 falsas) y las del dibujo bajan del 29 % al 12 %.
+
 Al final de una unidad (pestaña Ejercicios) hay una tarjeta «Mix» que mezcla preguntas de los temas de esa unidad: solo los **liberados y estudiados** (y nunca las lecturas, que llevan `inMix: false`). Puntúa como los ejercicios normales (+1/−1 por pregunta y ±5 de bonus **una sola vez** por mix) y guarda **una sesión `kind: 'mix'` por tema**, así cuenta en las estadísticas y en la regla del 75 % de cada tema. No se puede retomar a medias.
 
 Se declara en el índice de la asignatura, sin tocar nada más:

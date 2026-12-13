@@ -2,6 +2,9 @@ import { choiceQ } from '../../../../exercises/make/choice.js';
 import { orderQ } from '../../../../exercises/make/order.js';
 import { textQ } from '../../../../exercises/make/text.js';
 import { excretoryFigure } from './figures.js';
+import { moreChoice } from './more-choice.js';
+import { moreTrueFalse } from './more-truefalse.js';
+import { moreWrite } from './more-write.js';
 
 export const exercises = [
   { id: 'exc-job', ...choiceQ('What does the excretory system do?', 'It removes the waste substances from the body', ['It makes us breathe', 'It moves our bones', 'It pumps the blood'], 'The excretory system helps to remove the waste substances from all the processes of the body.') },
@@ -46,4 +49,7 @@ export const exercises = [
   { id: 'exc-text-3', ...textQ("Look at the diagram. Write the word: number 3 is the ______.", ["bladder"], "Number 3 is the bladder.", { visual: excretoryFigure }) },
   { id: 'exc-text-4', ...textQ("Look at the diagram. Write the word: number 4 is the ______.", ["urethra"], "Number 4 is the urethra.", { visual: excretoryFigure }) },
   { id: 'exc-text-1', ...textQ("Look at the diagram. Write the word: number 1 is a ______.", ["kidney"], "Number 1 is a kidney.", { visual: excretoryFigure }) },
+  ...moreChoice,
+  ...moreTrueFalse,
+  ...moreWrite,
 ];
