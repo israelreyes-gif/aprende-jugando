@@ -1,6 +1,9 @@
 import { choiceQ } from '../../../../exercises/make/choice.js';
 import { orderQ } from '../../../../exercises/make/order.js';
 import { textQ } from '../../../../exercises/make/text.js';
+import { factGens } from '../lib/fact-gens.js';
+import { sciVocabGens } from '../lib/vocab-gens.js';
+import { cellsFacts, cellsVocab } from './facts.js';
 
 const levels = ['cells', 'tissues', 'organs', 'systems'];
 const parts = [
@@ -43,4 +46,6 @@ export const exercises = [
   { id: 'organ-made-of', ...choiceQ('Organs are made of...', 'tissues', ['systems', 'nothing', 'only blood'], 'Tissues make organs.') },
   { id: 'organ-es', ...choiceQ('¿Qué significa "organ"?', 'órgano', ['célula', 'tejido', 'sistema'], 'Organ = órgano.') },
   { id: 'tissue-es', ...choiceQ('¿Qué significa "tissue"?', 'tejido', ['célula', 'órgano', 'sistema'], 'Tissue = tejido.') },
+  ...factGens('cells', cellsFacts),
+  ...sciVocabGens('cells-v', cellsVocab),
 ];

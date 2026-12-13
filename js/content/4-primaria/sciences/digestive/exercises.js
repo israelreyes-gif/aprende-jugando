@@ -2,6 +2,9 @@ import { choiceQ } from '../../../../exercises/make/choice.js';
 import { orderQ } from '../../../../exercises/make/order.js';
 import { textQ } from '../../../../exercises/make/text.js';
 import { digestiveFigure } from './figures.js';
+import { factGens } from '../lib/fact-gens.js';
+import { sciVocabGens } from '../lib/vocab-gens.js';
+import { digestiveFacts, digestiveVocab } from './facts.js';
 
 export const exercises = [
   { id: 'nutrition-is', ...choiceQ('What does nutrition provide to your body?', 'nutrients and energy', ['sounds and colours', 'only water', 'bones and muscles'], 'Nutrition provides your body with all the nutrients and energy that are necessary for life.') },
@@ -49,4 +52,6 @@ export const exercises = [
   { id: 'dig-text-3', ...textQ("Look at the diagram. Write the word: number 3 is the ______.", ["stomach"], "Number 3 is the stomach.", { visual: digestiveFigure }) },
   { id: 'dig-text-2', ...textQ("Look at the diagram. Write the word: number 2 is the ______.", ["oesophagus", "esophagus"], "Number 2 is the oesophagus.", { visual: digestiveFigure }) },
   { id: 'dig-text-7', ...textQ("Look at the diagram. Write the word: number 7 is the ______.", ["rectum"], "Number 7 is the rectum.", { visual: digestiveFigure }) },
+  ...factGens('dig', digestiveFacts),
+  ...sciVocabGens('dig-v', digestiveVocab),
 ];

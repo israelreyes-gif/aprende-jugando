@@ -5,23 +5,23 @@ import { JSDOM } from 'jsdom';
 const dom = new JSDOM('<!doctype html><body></body>', { url: 'http://localhost/' });
 Object.assign(globalThis, { window: dom.window, document: dom.window.document, localStorage: dom.window.localStorage });
 const { questionTypes: K } = await import('../js/exercises/kinds/index.js');
-const { buildSession } = await import('../js/exercises/session.js');
+const { buildSession, materialize } = await import('../js/exercises/session.js');
 // Contenido real del repo (run-all deja en su copia temporal temas de prueba en Sciences).
 const real = process.env.REAL_REPO ? `file://${process.env.REAL_REPO}` : new URL('../', import.meta.url).href.replace(/\/$/, '');
 const dir = new URL(`${real}/js/content/4-primaria/sciences/`);
 const { topics, mixes } = await import(`${dir.href}index.js`);
 assert.deepEqual(mixes.map((m) => [m.id, m.size]), [['sciences', 36]], 'Sciences declara su mix de 36 preguntas');
 const loadTopic = async (_c, _s, id) => import(`${dir.href}${id}/index.js`);
-const folders = fs.readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+const folders = fs.readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== 'lib').map((d) => d.name);
 assert.deepEqual(topics.map((t) => t.id).sort(), folders.sort(), 'cada carpeta de Sciences está en index.js y al revés');
 for (const { id } of topics) {
   const { study, exercises } = await loadTopic('4-primaria', 'sciences', id);
   assert.ok(study.length > 3 && exercises.length >= 20, `${id}: lección y al menos 20 preguntas`);
   const ids = exercises.map((q) => q.id);
   assert.equal(new Set(ids).size, ids.length, `${id}: ids repetidos`);
-  const prompts = exercises.map((q) => q.prompt);
+  const prompts = exercises.filter((q) => typeof q.generate !== 'function').map((q) => q.prompt); // los generadores no tienen enunciado fijo
   assert.equal(new Set(prompts).size, prompts.length, `${id}: preguntas repetidas`);
-  for (const q of exercises) {
+  for (const q of exercises.map(materialize)) { // los generadores se prueban con una pregunta de muestra (el detalle va en test-ciencias-datos)
     assert.ok(q.prompt && q.explain, `${id}/${q.id}`);
     if (q.type === 'choice') { assert.equal(new Set(q.options).size, q.options.length, q.prompt); assert.ok(K.choice.check(q, 0), q.prompt); }
     if (q.type === 'order') { assert.equal(new Set(q.answer).size, q.answer.length); assert.ok(K.order.check(q, q.answer)); }

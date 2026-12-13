@@ -1,6 +1,9 @@
 import { choiceQ } from '../../../../exercises/make/choice.js';
 import { textQ } from '../../../../exercises/make/text.js';
 import { heartFigure } from './figures.js';
+import { factGens } from '../lib/fact-gens.js';
+import { sciVocabGens } from '../lib/vocab-gens.js';
+import { heartFacts, heartVocab } from './facts.js';
 
 export const exercises = [
   { id: 'heart-is', ...choiceQ('What is the heart?', 'a muscle that pumps blood around the body', ['a tube that carries blood', 'a liquid inside the body', 'a kind of blood cell'], 'The heart is a muscle that pumps the blood around the body.') },
@@ -46,4 +49,6 @@ export const exercises = [
   { id: 'fig-text-6', ...textQ('Look at the diagram. Write the word: number 6 is the ______.', ['aorta'], 'Number 6 is the aorta.', { visual: heartFigure }) },
   { id: 'fig-text-5', ...textQ('Look at the diagram. Write the word: number 5 is the superior vena ______.', ['cava'], 'Number 5 is the superior vena cava.', { visual: heartFigure }) },
   { id: 'fig-text-7', ...textQ('Look at the diagram. Write the word: number 7 is the pulmonary ______.', ['artery'], 'Number 7 is the pulmonary artery.', { visual: heartFigure }) },
+  ...factGens('heart', heartFacts),
+  ...sciVocabGens('heart-v', heartVocab),
 ];

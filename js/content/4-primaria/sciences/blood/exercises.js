@@ -1,5 +1,9 @@
 import { choiceQ } from '../../../../exercises/make/choice.js';
 import { textQ } from '../../../../exercises/make/text.js';
+import { factGens } from '../lib/fact-gens.js';
+import { sciVocabGens } from '../lib/vocab-gens.js';
+import { bloodFacts } from './facts.js';
+import { bloodVocab } from './vocab.js';
 
 export const exercises = [
   { id: 'sys-what', ...choiceQ('What does the circulatory system do?', 'It distributes nutrients and carries waste away from the organs', ['It helps us to see and hear', 'It breaks food down into small pieces', 'It moves our bones'], 'The circulatory system is the circuit that distributes nutrients and carries waste substances away from the organs.') },
@@ -24,4 +28,6 @@ export const exercises = [
   { id: 'es-platelets', ...choiceQ('¿Qué significa "platelets"?', 'plaquetas', ['plasma', 'glóbulos rojos', 'glóbulos blancos'], 'Platelets = plaquetas.') },
   { id: 'es-plasma', ...choiceQ('¿Qué significa "plasma"?', 'plasma', ['plaquetas', 'glóbulos rojos', 'sangre'], 'Plasma = plasma.') },
   { id: 'es-red', ...choiceQ('¿Qué significa "red blood cells"?', 'glóbulos rojos', ['glóbulos blancos', 'plaquetas', 'plasma'], 'Red blood cells = glóbulos rojos.') },
+  ...factGens('blood', bloodFacts),
+  ...sciVocabGens('blood-v', bloodVocab),
 ];

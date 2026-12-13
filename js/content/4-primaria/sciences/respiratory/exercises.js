@@ -2,6 +2,9 @@ import { choiceQ } from '../../../../exercises/make/choice.js';
 import { orderQ } from '../../../../exercises/make/order.js';
 import { textQ } from '../../../../exercises/make/text.js';
 import { respiratoryFigure } from './figures.js';
+import { factGens } from '../lib/fact-gens.js';
+import { sciVocabGens } from '../lib/vocab-gens.js';
+import { respiratoryFacts, respiratoryVocab } from './facts.js';
 
 export const exercises = [
   { id: 'resp-job', ...choiceQ('What is the respiratory system responsible for?', 'the breathing function', ['moving the bones', 'pumping the blood', 'breaking food down'], 'The respiratory system is responsible for the breathing function.') },
@@ -51,4 +54,6 @@ export const exercises = [
   { id: 'resp-text-4', ...textQ("Look at the diagram. Write the word: number 4 is the ______.", ["trachea"], "Number 4 is the trachea.", { visual: respiratoryFigure }) },
   { id: 'resp-text-7', ...textQ("Look at the diagram. Write the word: number 7 is the ______.", ["diaphragm"], "Number 7 is the diaphragm.", { visual: respiratoryFigure }) },
   { id: 'resp-text-5', ...textQ("Look at the diagram. Write the word: number 5 is the ______.", ["bronchi", "bronchus"], "Number 5 is the bronchi.", { visual: respiratoryFigure }) },
+  ...factGens('resp', respiratoryFacts),
+  ...sciVocabGens('resp-v', respiratoryVocab),
 ];

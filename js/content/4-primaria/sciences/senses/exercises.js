@@ -1,6 +1,9 @@
 import { choiceQ } from '../../../../exercises/make/choice.js';
 import { textQ } from '../../../../exercises/make/text.js';
 import { sensesFigure } from './figures.js';
+import { factGens } from '../lib/fact-gens.js';
+import { sciVocabGens } from '../lib/vocab-gens.js';
+import { sensesFacts, sensesVocab } from './facts.js';
 
 export const exercises = [
   { id: 'sen-what', ...choiceQ('What are the senses?', 'sensors that take in information from around us', ['parts of the heart', 'kinds of bones', 'waste substances'], 'The senses take in information around us so that we perceive the world and interact.') },
@@ -42,4 +45,6 @@ export const exercises = [
   { id: 'sen-text-1', ...textQ("Look at the diagram. Write the word: number 1 is the ______.", ["eyes", "eye"], "Number 1 is the eyes.", { visual: sensesFigure }) },
   { id: 'sen-text-4', ...textQ("Look at the diagram. Write the word: number 4 is the ______.", ["tongue"], "Number 4 is the tongue.", { visual: sensesFigure }) },
   { id: 'sen-text-5', ...textQ("Look at the diagram. Write the word: number 5 is the ______.", ["skin"], "Number 5 is the skin.", { visual: sensesFigure }) },
+  ...factGens('sen', sensesFacts),
+  ...sciVocabGens('sen-v', sensesVocab),
 ];

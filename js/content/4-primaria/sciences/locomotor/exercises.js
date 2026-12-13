@@ -1,6 +1,9 @@
 import { choiceQ } from '../../../../exercises/make/choice.js';
 import { textQ } from '../../../../exercises/make/text.js';
 import { skeletonFigure, musclesFigure } from './figures.js';
+import { factGens } from '../lib/fact-gens.js';
+import { sciVocabGens } from '../lib/vocab-gens.js';
+import { locomotorFacts, locomotorVocab } from './facts.js';
 
 export const exercises = [
   { id: 'loc-what', ...choiceQ('What does the locomotor system allow us to do?', 'to move and maintain posture', ['to breathe', 'to digest food', 'to see and hear'], 'The locomotor system allows us to move and maintain posture.') },
@@ -73,4 +76,6 @@ export const exercises = [
   { id: 'mus-text-2', ...textQ("Look at the diagram of muscles and joints. Write the word: number 2 is the ______.", ["biceps"], "Number 2 is the biceps.", { visual: musclesFigure }) },
   { id: 'mus-text-5', ...textQ("Look at the diagram of muscles and joints. Write the word: number 5 is the ______ joint.", ["shoulder"], "Number 5 is the shoulder joint.", { visual: musclesFigure }) },
   { id: 'mus-text-8', ...textQ("Look at the diagram of muscles and joints. Write the word: number 8 is the ______ joint.", ["knee"], "Number 8 is the knee joint.", { visual: musclesFigure }) },
+  ...factGens('loc', locomotorFacts),
+  ...sciVocabGens('loc-v', locomotorVocab),
 ];

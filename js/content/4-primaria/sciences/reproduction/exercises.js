@@ -2,6 +2,9 @@ import { choiceQ } from '../../../../exercises/make/choice.js';
 import { orderQ } from '../../../../exercises/make/order.js';
 import { textQ } from '../../../../exercises/make/text.js';
 import { femaleFigure, maleFigure, pregnancyFigure } from './figures.js';
+import { factGens } from '../lib/fact-gens.js';
+import { sciVocabGens } from '../lib/vocab-gens.js';
+import { reproductionFacts, reproductionVocab } from './facts.js';
 
 export const exercises = [
   { id: 'rep-what', ...choiceQ('What is the reproduction function?', 'the process that allows us to generate new individuals of the species', ['the process of breathing', 'the process of digesting food', 'the process of moving'], 'The reproduction function generates new individuals of the species; in humans, to have children.') },
@@ -81,4 +84,6 @@ export const exercises = [
   { id: 'preg-text-3', ...textQ("Look at the diagram of a foetus in the womb. Write the word: number 3 is the ______.", ["placenta"], "Number 3 is the placenta.", { visual: pregnancyFigure }) },
   { id: 'preg-text-2', ...textQ("Look at the diagram of a foetus in the womb. Write the word: number 2 is the ______.", ["foetus", "fetus"], "Number 2 is the foetus.", { visual: pregnancyFigure }) },
   { id: 'preg-text-4', ...textQ("Look at the diagram of a foetus in the womb. Write the word: number 4 is the umbilical ______.", ["cord"], "Number 4 is the umbilical cord.", { visual: pregnancyFigure }) },
+  ...factGens('rep', reproductionFacts),
+  ...sciVocabGens('rep-v', reproductionVocab),
 ];
