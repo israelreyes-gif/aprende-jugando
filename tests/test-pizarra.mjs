@@ -50,6 +50,6 @@ assert.ok(document.body.lastElementChild.classList.contains('board')); ok('pregu
 v = questionView(common); document.body.replaceChildren(...v.nodes);
 assert.equal(document.querySelectorAll('.board').length, 0); ok('pregunta sin board: igual que antes');
 const { hasBoard } = await import('../js/features/practice/whiteboard/has-board.js');
-for (const id of ['mates', 'lengua', 'sciences', 'sociales']) assert.equal(hasBoard(id), true, id);
-assert.equal(hasBoard('ingles'), false); assert.equal(hasBoard('no-existe'), false); ok('pizarra por asignatura: sí en mates, lengua, sciences y sociales; no en inglés');
+for (const id of ['mates', 'lengua', 'sciences', 'sociales', 'ingles']) assert.equal(hasBoard(id), true, id);
+assert.equal(hasBoard('no-existe'), false); ok('pizarra por asignatura: sí en todas las asignaturas');
 console.log(`\n${n} comprobaciones de la pizarra correctas`);

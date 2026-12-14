@@ -1,6 +1,6 @@
 // GENERADO por tools/build-sw-manifest.mjs: no se edita a mano.
 // BUILD identifica esta versión de la app; FILES lleva la huella de cada archivo que se guarda en el móvil.
-const BUILD = 'fd23d24e4061';
+const BUILD = '34e28ca8569d';
 const FILES = {
   './css/base.css': 'a3dfaa62447a',
   './css/components/avatar.css': '84367a2dc03f',
@@ -489,7 +489,7 @@ const FILES = {
   './js/content/courses.js': '2e4725a6b44f',
   './js/content/mixes.js': '75ebb1dd9196',
   './js/content/registry.js': 'ca5f630bb278',
-  './js/content/subjects.js': '767cff018ea2',
+  './js/content/subjects.js': '927f0730f304',
   './js/content/topic-title.js': '7ce1e3ad15bf',
   './js/content/topics.js': '68a38ddf50ad',
   './js/core/api.js': '7f3cf3466534',
