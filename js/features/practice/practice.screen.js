@@ -17,10 +17,8 @@ import { texts } from '../../shared/i18n.js';
 import { lockedView } from '../../shared/locked-view.js';
 import { notFoundView } from '../../shared/not-found-view.js';
 import { questionView } from './question-view.js';
+import { hasBoard } from './whiteboard/has-board.js';
 import { resultView } from './result-view.js';
-
-/** Curso en el que las preguntas llevan pizarra. */
-const BOARD_COURSE = '4-primaria';
 
 /** Sesión de ejercicios de un tema: pregunta a pregunta, con corrección inmediata. */
 export async function practiceScreen({ pid, cid, sid, tid }) {
@@ -58,7 +56,7 @@ export async function practiceScreen({ pid, cid, sid, tid }) {
 
   function showQuestion() {
     const question = questionView({
-      q: questions[index], index, total: questions.length, t, board: cid === BOARD_COURSE,
+      q: questions[index], index, total: questions.length, t, board: hasBoard(sid),
       onChecked: (result) => results.push(result),
       onContinue: () => {
         index += 1;

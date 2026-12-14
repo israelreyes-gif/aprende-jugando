@@ -1,6 +1,7 @@
 import { getSubject } from '../../content/registry.js';
 import { texts } from '../../shared/i18n.js';
 import { questionView } from '../practice/question-view.js';
+import { hasBoard } from '../practice/whiteboard/has-board.js';
 
 /**
  * Muestra las preguntas del reto una a una, con corrección inmediata.
@@ -22,6 +23,7 @@ export function retoQuestions({ body, answers: done, questions, onAnswered, onDo
       index,
       total,
       t: texts(lang),
+      board: hasBoard(q.subjectId),
       onChecked: (result) => {
         answers.push({ ...result, subjectId: q.subjectId, topicId: q.topicId });
         onAnswered(answers);

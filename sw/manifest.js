@@ -1,6 +1,6 @@
 // GENERADO por tools/build-sw-manifest.mjs: no se edita a mano.
 // BUILD identifica esta versión de la app; FILES lleva la huella de cada archivo que se guarda en el móvil.
-const BUILD = '2bb534133d3d';
+const BUILD = 'fd23d24e4061';
 const FILES = {
   './css/base.css': 'a3dfaa62447a',
   './css/components/avatar.css': '84367a2dc03f',
@@ -489,7 +489,7 @@ const FILES = {
   './js/content/courses.js': '2e4725a6b44f',
   './js/content/mixes.js': '75ebb1dd9196',
   './js/content/registry.js': 'ca5f630bb278',
-  './js/content/subjects.js': 'd6767e487a52',
+  './js/content/subjects.js': '767cff018ea2',
   './js/content/topic-title.js': '7ce1e3ad15bf',
   './js/content/topics.js': '68a38ddf50ad',
   './js/core/api.js': '7f3cf3466534',
@@ -678,13 +678,14 @@ const FILES = {
   './js/features/points/ui/report-points.js': '3cef3948e66e',
   './js/features/practice/feedback-box.js': '9d7ad2474dc9',
   './js/features/practice/leave-guard.js': 'e192db0f2934',
-  './js/features/practice/practice.screen.js': '210b891d1dca',
+  './js/features/practice/practice.screen.js': 'f6e5a6da0f4d',
   './js/features/practice/progress-meter.js': '2419e36ffd63',
   './js/features/practice/question-types.js': 'e4eee328d54f',
   './js/features/practice/question-view.js': '7d7c61b0d886',
   './js/features/practice/result-view.js': '30a18f221133',
   './js/features/practice/whiteboard/board-size.js': '19f5e7f425b0',
   './js/features/practice/whiteboard/draw-engine.js': 'c337b6f4b0f7',
+  './js/features/practice/whiteboard/has-board.js': '2599428ee8a0',
   './js/features/practice/whiteboard/whiteboard.js': '5d974bb5d078',
   './js/features/profiles/color-picker.js': 'd8df36921318',
   './js/features/profiles/completion-bar.js': 'bdabd520437f',
@@ -725,7 +726,7 @@ const FILES = {
   './js/features/reto/plan/plan-reto.js': '1cc30c38f520',
   './js/features/reto/reto-card.js': '17d6bb34fd85',
   './js/features/reto/reto-empty-text.js': '093db2fec704',
-  './js/features/reto/reto-questions.js': 'b66c9d62b7da',
+  './js/features/reto/reto-questions.js': '0573e5c8ddf2',
   './js/features/reto/reto-result-view.js': 'f8fde7e18432',
   './js/features/reto/reto-size.js': '8a72bcb368b0',
   './js/features/reto/reto-status.js': '6a87778e6dd1',
